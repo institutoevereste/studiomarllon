@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Master · 12 estilos de vídeo prontos | Marllon Gabrel</title>
+<meta name="claude:search" content="Página de vendas do Studio Master, de Marllon Gabrel: 12 estilos de vídeo prontos pra rodar no Claude Code, R$ 47, garantia de 7 dias. Um personagem 3D bate a cabeça no teclado, um baralho mostra os estilos, e a página segue com quem fala, o passo a passo, os produtos, a garantia e as dúvidas. Landing page, papel escuro, letreiro gigante, um acento azul.">
+<meta name="description" content="Pra quê bater cabeça editando vídeo? 12 estilos prontos pra fazer com a tua voz. R$ 47, pagamento único, garantia de 7 dias. Precisa do Claude Code pago, assinatura separada.">
+<!-- prévia: tirar o noindex só quando o Marllon aprovar a página inteira -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1B1D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="midia/pose-1.webp">
+<link rel="preload" as="image" href="midia/teclado.webp">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Estilo oficial do Marllon (recorte 3D em papel): papel texturizado, letra gigante minúscula, um acento azul,
+   tudo em camadas soltas. O palco é desenhado em unidades do quadro 1080 e encolhido por --u até a largura da tela. */
+:root { --papel: #F4F1EA; --tinta: #161617; --azul: #2E6FE6; --fundo: #1B1B1D; --u: .361; --H: 1900; --k: .9; --folga: 0; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #141415; -webkit-text-size-adjust: 100%; }
+body { font-family: "Inter Tight", "Arial Narrow", system-ui, sans-serif; color: var(--papel); overflow-x: hidden; }
+img, video { display: block; }
+
+.papel { position: fixed; inset: -5%; z-index: 0; background: var(--fundo) url(midia/papel-m.jpg) center / cover; }
+.papel::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.46) 100%); }
+@media (min-width: 700px) { .papel { background-image: url(midia/papel-g.jpg); } }
+.clarao { position: fixed; inset: 0; z-index: 1; background: var(--papel); opacity: 0; pointer-events: none; }
+.grao { position: fixed; inset: -128px; z-index: 9; background: url(midia/grao.webp) 0 0 / 128px 128px; mix-blend-mode: overlay; opacity: .2; pointer-events: none; }
+.filtros { position: absolute; width: 0; height: 0; }
+
+.gancho { position: relative; z-index: 2; width: calc(1080px * var(--u)); height: 100vh; height: min(100svh, calc(2160px * var(--u))); min-height: 540px; margin: 0 auto; overflow: hidden; }
+@media (min-width: 700px) { .gancho { overflow: visible; } }
+.palco { position: absolute; left: 0; top: 0; width: 1080px; height: calc(var(--H) * 1px); transform: scale(var(--u)); transform-origin: 0 0; }
+.js:not(.medido) .palco { visibility: hidden; }
+.tudo { position: absolute; inset: 0; transform-origin: 50% 62%; }
+
+.assinatura { position: absolute; left: 90px; top: calc(54px + var(--folga) * 1px); display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 32px; letter-spacing: -.02em; opacity: .82; }
+.assinatura i { width: 16px; height: 16px; background: var(--azul); }
+
+.letreiro { position: absolute; left: 0; top: calc(118px + var(--folga) * 1px); width: 1080px; height: 640px; font-weight: 800; letter-spacing: -.055em; line-height: .9; filter: url(#borda-0); }
+.letreiro .l { position: absolute; left: 84px; display: block; white-space: nowrap; transform-origin: 0% 60%; }
+/* cada linha tem o seu passo até a de baixo, pra cedilha e acento não encostarem */
+.l1 { top: 0; font-size: 108px; } .l2 { top: 108px; font-size: 134px; } .l3 { top: 242px; font-size: 152px; } .l4 { top: 389.4px; font-size: 262px; }
+
+.tira { position: absolute; left: 792px; top: calc(176px + var(--folga) * 1px); transform: translate(-50%, -50%) rotate(4deg); background: var(--azul); color: #fff; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -.03em; padding: 15px 26px 19px; white-space: nowrap; box-shadow: 10px 12px 0 rgba(0,0,0,.38); }
+.riscos-t { position: absolute; left: 0; top: calc(var(--folga) * 1px); overflow: visible; pointer-events: none; }
+
+/* a cena: 1080 × 900, presa embaixo, encolhe com --k quando a tela é baixa */
+.cena { position: absolute; left: 0; bottom: 332px; width: 1080px; height: 900px; transform: scale(var(--k)); transform-origin: 50% 100%; }
+.cam { position: absolute; inset: 0; pointer-events: none; }
+.cam > * { position: absolute; }
+.tracos { left: 0; top: 0; overflow: visible; }
+.boneco { left: 63px; top: 1px; width: 714px; height: 718px; transform-origin: 347px 699px; background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; filter: drop-shadow(15px 17px 0 rgba(0,0,0,.42)); }
+.frente { left: 63px; top: 1px; width: 714px; height: 718px; transform-origin: 347px 699px; visibility: hidden; }
+.boneco img, .frente img { position: absolute; }
+.p1 { left: 0; top: 0; width: 714px; height: 718px; }
+.p2 { left: 13px; top: 85px; width: 672px; height: 634px; }
+.p3 { left: 6px; top: 183px; width: 683px; height: 606px; }
+.pj { left: 7px; top: 3px; width: 681px; height: 714px; }
+.p2, .p3, .pj { visibility: hidden; }
+/* pose 3: a camiseta entre os braços fica atrás do teclado; cabeça, braços e mãos passam na frente */
+.frente .p3 { visibility: inherit; clip-path: path(evenodd, "M0 0H683V606H0Z M188.8 409.6L491.2 409.6L491.2 505.6L476.8 502.4L436 512L397.6 537.6L385.6 552L385.6 569.6L296 569.6L296 552L281.6 534.4L240 512L200 500.8L188.8 504Z"); }
+.teclado { left: 100px; top: 587px; width: 660px; height: 310px; transform: rotate(6deg); filter: drop-shadow(14px 17px 0 rgba(0,0,0,.4)); }
+.tk, .voo { left: 0; top: 0; width: 200px; height: auto; filter: drop-shadow(5px 6px 0 rgba(0,0,0,.35)); }
+.tk { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.voo { visibility: hidden; }
+.cel { left: 687px; top: 107px; width: 346px; height: 647px; transform: rotate(6deg) scale(1.05); pointer-events: auto; }
+/* a sombra fica só na imagem: filtro em volta de <video> custa caro e some em alguns Safari */
+.cel > img { position: absolute; left: 0; top: 0; width: 346px; height: 647px; filter: drop-shadow(14px 16px 0 rgba(0,0,0,.45)); }
+.tela { position: absolute; left: 37px; top: 35px; width: 271px; height: 577px; border-radius: 24px; overflow: hidden; background: #0E0E10; }
+.tela video, .tela img { width: 100%; height: 100%; object-fit: cover; }
+.rotulo { position: absolute; right: 6px; top: 598px; transform-origin: 100% 50%; transform: rotate(-6deg); background: var(--papel); color: var(--tinta); font-weight: 700; font-size: 35px; line-height: 1; letter-spacing: -.03em; padding: 11px 20px 14px; white-space: nowrap; box-shadow: 6px 7px 0 rgba(0,0,0,.42); }
+.cel-toque { position: absolute; inset: 0; background: none; border: 0; padding: 0; border-radius: 44px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* fecho da tela: o aviso honesto vem antes do botão, sempre */
+.fecho { position: absolute; left: 84px; right: 84px; bottom: calc(48px + env(safe-area-inset-bottom, 0px) / var(--u)); }
+.aviso { font-weight: 500; font-size: 40px; line-height: 1.24; letter-spacing: -.01em; color: rgba(244,241,234,.88); margin-bottom: 24px; text-wrap: balance; }
+.botao { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; height: 150px; color: var(--tinta); font-weight: 800; font-size: 54px; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; transform: rotate(-1.2deg); transition: transform 120ms cubic-bezier(.23,1,.32,1); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* a borda de papel fica só no fundo: o texto do botão continua nítido */
+.botao::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel); box-shadow: 11px 13px 0 var(--azul); filter: url(#borda-1); transition: box-shadow 120ms cubic-bezier(.23,1,.32,1); }
+.botao:active { transform: rotate(-1.2deg) translate(7px, 9px); }
+.botao:active::before { box-shadow: 4px 4px 0 var(--azul); }
+@media (hover: hover) and (pointer: fine) { .botao:hover { transform: rotate(-1.2deg) translate(-3px, -4px); } .botao:hover::before { box-shadow: 14px 17px 0 var(--azul); } .botao:hover:active { transform: rotate(-1.2deg) translate(7px, 9px); } .botao:hover:active::before { box-shadow: 4px 4px 0 var(--azul); } }
+.botao:focus-visible, .boneco:focus-visible, .cel-toque:focus-visible { outline: 6px solid var(--azul); outline-offset: 8px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .botao, .botao::before { transition: none; } }
+
+/* ───────── telas 2 a 9: a folha continua em unidades do quadro 1080, encolhida por zoom ───────── */
+.rolo { position: relative; z-index: 2; width: 1080px; margin: 0 auto; zoom: var(--u); }
+/* nada sobra pro lado: o recorte que sangra a borda não cria rolagem horizontal (hidden é a reserva pra navegador antigo) */
+html, body { overflow-x: hidden; overflow-x: clip; }
+.sec { position: relative; padding: 170px 84px 160px; }
+.rot { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 32px; letter-spacing: -.02em; opacity: .82; margin-bottom: 30px; }
+.rot i { width: 16px; height: 16px; background: var(--azul); }
+.tit { font-weight: 800; letter-spacing: -.055em; line-height: .92; filter: url(#borda-1); }
+.tit .l { display: block; width: max-content; white-space: nowrap; transform-origin: 0% 60%; }
+.txt { font-weight: 500; font-size: 44px; line-height: 1.22; letter-spacing: -.015em; color: rgba(244,241,234,.9); text-wrap: balance; }
+.fita { display: inline-block; background: var(--azul); color: #fff; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -.03em; padding: 15px 26px 19px; white-space: nowrap; box-shadow: 10px 12px 0 rgba(0,0,0,.38); rotate: var(--g, -3deg); }
+.ads { display: block; width: 100%; height: auto; filter: drop-shadow(14px 16px 0 rgba(0,0,0,.42)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.solto { position: absolute; }
+
+/* folha clara: a mesma fibra invertida, com a borda rasgada e um filete de papel */
+.clara { color: var(--tinta); }
+.clara .txt { color: rgba(22,22,23,.86); }
+.clara .ads { filter: drop-shadow(13px 15px 0 rgba(0,0,0,.26)); }
+/* a folha clara vai de ponta a ponta da janela, também no computador */
+.folha, .filete { position: absolute; inset: 0 -3000px; z-index: -1; }
+.filete { background: #fff; }
+.folha { background: var(--papel) url(midia/papel-claro.jpg) center top / 2160px auto; }
+.clara { z-index: 1; isolation: isolate; }
+
+/* entradas aos trancos: carimbo em 3 quadros, recorte que entra de lado e quica */
+@keyframes carimbo { 0% { opacity: 0; transform: scale(1.2) rotate(-2.2deg); } 1%, 33% { opacity: 1; transform: scale(1.2) rotate(-2.2deg); } 34%, 66% { opacity: 1; transform: scale(1.06) rotate(.9deg); } 67%, 99% { opacity: 1; transform: scale(.985) rotate(-.3deg); } 100% { opacity: 1; } }
+@keyframes vem-dir { 0% { opacity: 0; transform: translateX(560px) rotate(10deg); } 1% { opacity: 1; transform: translateX(560px) rotate(10deg); } 60% { opacity: 1; transform: translateX(-20px) rotate(-2deg); } 80% { opacity: 1; transform: translateX(8px) rotate(.6deg); } 100% { opacity: 1; } }
+@keyframes vem-esq { 0% { opacity: 0; transform: translateX(-560px) rotate(-10deg); } 1% { opacity: 1; transform: translateX(-560px) rotate(-10deg); } 60% { opacity: 1; transform: translateX(20px) rotate(2deg); } 80% { opacity: 1; transform: translateX(-8px) rotate(-.6deg); } 100% { opacity: 1; } }
+@keyframes vem-baixo { 0% { opacity: 0; transform: translateY(380px) rotate(-5deg); } 1% { opacity: 1; transform: translateY(380px) rotate(-5deg); } 60% { opacity: 1; transform: translateY(-18px) rotate(1deg); } 80% { opacity: 1; transform: translateY(6px); } 100% { opacity: 1; } }
+@keyframes estoura { 0% { opacity: 0; transform: scale(.5); } 1%, 33% { opacity: 1; transform: scale(.5); } 34%, 66% { opacity: 1; transform: scale(1.22); } 67%, 99% { opacity: 1; transform: scale(.93); } 100% { opacity: 1; } }
+@keyframes pula { 0% { transform: none; } 30% { transform: translateY(-46px) rotate(-4deg) scale(1.05, .97); } 60% { transform: translateY(0) scale(.96, 1.05); } 80% { transform: translateY(-10px); } 100% { transform: none; } }
+@keyframes ferve { 0%, 100% { rotate: var(--g, 0deg); } 33% { rotate: calc(var(--g, 0deg) + .6deg); } 66% { rotate: calc(var(--g, 0deg) - .5deg); } }
+@keyframes risca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes treme { 0% { filter: url(#borda-0); } 33% { filter: url(#borda-1); } 66% { filter: url(#borda-2); } }
+@keyframes pisca { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes balanca { 0% { rotate: calc(var(--g) - 24deg); } 30% { rotate: calc(var(--g) + 13deg); } 55% { rotate: calc(var(--g) - 7deg); } 78% { rotate: calc(var(--g) + 3deg); } 100% { rotate: var(--g); } }
+@keyframes voa { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg); } 55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--v)); } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.25), calc(var(--y) + 330px)) rotate(calc(var(--v) * 1.7)); } }
+
+.r { transform-origin: 50% 60%; }
+.js [data-viu] .r { opacity: 0; }
+.js [data-viu].viu .r { opacity: 1; animation: carimbo 134ms linear both; animation-delay: calc(var(--i, 0) * 66ms); }
+.js [data-viu].viu .r.r-dir { animation: vem-dir 300ms steps(3, end) both; animation-delay: calc(var(--i, 0) * 66ms); }
+.js [data-viu].viu .r.r-esq { animation: vem-esq 300ms steps(3, end) both; animation-delay: calc(var(--i, 0) * 66ms); }
+.js [data-viu].viu .r.r-baixo { animation: vem-baixo 300ms steps(3, end) both; animation-delay: calc(var(--i, 0) * 66ms); }
+.js [data-viu].viu .r.r-pop { animation: estoura 134ms linear both; animation-delay: calc(var(--i, 0) * 66ms); }
+.js [data-viu].viu .r.pula { animation: pula 360ms steps(8, end); }
+.ferve { rotate: var(--g, 0deg); animation: ferve .3s steps(1, end) infinite paused; }
+.vivo .ferve { animation-play-state: running; }
+
+.traco { position: absolute; overflow: visible; pointer-events: none; }
+.traco path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.js [data-viu] .traco path { stroke-dashoffset: 1; }
+.js [data-viu].viu .traco path { animation: risca 260ms steps(5, end) both; animation-delay: calc(var(--i, 0) * 66ms); }
+.vivo .traco { animation: treme .3s steps(1, end) infinite; }
+
+/* tela 2 · os 12 estilos */
+.s-estilos { padding-bottom: 130px; }
+.s-estilos .aponta { right: -50px; top: 150px; width: 550px; }
+.s-estilos .dica { position: relative; margin: 64px 0 0 6px; }
+.s-estilos .dica .fita { --g: 3deg; }
+.s-estilos .seta-dica { left: 440px; top: 6px; }
+.deck { display: flex; gap: 44px; margin: 26px -84px 0; padding: 34px 84px 84px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 84px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+.deck::-webkit-scrollbar { display: none; }
+.deck:focus-visible { outline: 6px solid var(--azul); outline-offset: -10px; }
+.carta { position: relative; flex: 0 0 548px; scroll-snap-align: start; }
+.carta .quadro { position: relative; height: 949px; padding: 14px; background: var(--papel); border-radius: 36px; box-shadow: 14px 16px 0 rgba(0,0,0,.42); rotate: var(--g, 0deg); overflow: hidden; }
+.carta video { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; background: #0E0E10; }
+.carta .nome { position: absolute; left: -16px; bottom: -34px; rotate: -3deg; background: var(--papel); color: var(--tinta); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.03em; padding: 12px 20px 15px; white-space: nowrap; box-shadow: 6px 7px 0 rgba(0,0,0,.42); }
+.carta .nome span { opacity: .5; margin-right: 10px; }
+.carta:nth-child(even) .nome { rotate: 2.4deg; }
+.ficha { display: flex; flex-direction: column; justify-content: space-between; padding: 54px 46px 96px !important; background: var(--papel) url(midia/papel-claro.jpg) center / cover !important; color: var(--tinta); }
+.ficha .num { font-weight: 800; font-size: 300px; line-height: .8; letter-spacing: -.07em; opacity: .1; }
+.ficha h3 { font-weight: 800; font-size: 96px; line-height: .92; letter-spacing: -.055em; }
+.ficha p { margin-top: 26px; font-weight: 500; font-size: 40px; line-height: 1.2; letter-spacing: -.015em; color: rgba(22,22,23,.84); }
+.s-estilos .txt { margin-top: 26px; }
+
+/* tela 3 · quem fala */
+.s-quem { padding-top: 200px; padding-bottom: 190px; }
+.s-quem .fita { margin-top: 34px; --g: -2.5deg; }
+.dupla { display: grid; grid-template-columns: 470px 1fr; gap: 26px; align-items: end; margin-top: 76px; }
+.dupla .apresenta { width: 500px; margin-left: -44px; }
+.fatos { display: grid; gap: 30px; }
+.fato { position: relative; isolation: isolate; padding: 30px 34px 36px; color: var(--papel); rotate: var(--g, -1deg); }
+.fato::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fundo) url(midia/papel-m.jpg) center / cover; box-shadow: 10px 12px 0 rgba(0,0,0,.28); filter: url(#borda-2); }
+.fato b { display: block; font-weight: 800; font-size: 98px; line-height: .95; letter-spacing: -.055em; white-space: nowrap; }
+.fato span { display: block; margin-top: 10px; font-weight: 500; font-size: 36px; line-height: 1.18; letter-spacing: -.012em; color: rgba(244,241,234,.9); }
+.fatos.largos { margin-top: 34px; }
+.fatos.largos .fato b { font-size: 82px; }
+
+/* tela 4 · a virada */
+.passos { position: relative; height: 1580px; margin-top: 84px; }
+.passos .mic { left: 70px; top: 0; width: 214px; }
+.passos .note { right: -22px; top: 420px; width: 640px; }
+.passos .fone { left: 76px; top: 900px; width: 346px; height: 647px; }
+.fone .corpo { position: relative; width: 346px; height: 647px; rotate: -5deg; }
+.fone .corpo > img { position: absolute; inset: 0; width: 346px; height: 647px; filter: drop-shadow(14px 16px 0 rgba(0,0,0,.45)); }
+.fone .tela { left: 37px; top: 35px; }
+.note .corpo { position: relative; rotate: 2.5deg; }
+.visor { position: absolute; left: 14.07%; top: 7.66%; width: 71.86%; height: 62.9%; border-radius: 8px; background: #101012; color: var(--papel); font: 700 32px/1.36 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: -.02em; padding: 26px 30px; overflow: hidden; }
+.visor span { display: block; white-space: nowrap; }
+.visor .cursor { display: inline-block; width: 18px; height: 32px; margin-left: 6px; vertical-align: -5px; background: var(--azul); }
+.vivo .visor .cursor { animation: pisca .8s steps(1, end) infinite; }
+.etq { position: absolute; background: var(--papel); color: var(--tinta); font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: -.035em; padding: 14px 22px 18px; white-space: nowrap; box-shadow: 7px 8px 0 rgba(0,0,0,.42); rotate: var(--g, -3deg); }
+.etq span { opacity: .5; margin-right: 12px; }
+.passos .e1 { left: 318px; top: 150px; }
+.passos .e2 { right: 40px; top: 916px; --g: 2.5deg; }
+.passos .e3 { left: 470px; top: 1290px; --g: -2deg; }
+.passos .setas { left: 0; top: 0; }
+
+/* tela 5 · produtos */
+.prod { position: relative; isolation: isolate; margin-top: 96px; padding: 64px 54px 62px; color: var(--tinta); rotate: var(--g, -1.2deg); }
+.prod::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel) url(midia/papel-claro.jpg) center / cover; box-shadow: 16px 18px 0 rgba(0,0,0,.45); filter: url(#borda-0); }
+.prod h3 { font-weight: 800; font-size: 104px; line-height: .92; letter-spacing: -.055em; max-width: 620px; }
+.prod ul { list-style: none; padding: 0; margin: 40px 0 0; }
+.prod li { position: relative; padding-left: 38px; font-weight: 700; font-size: 46px; line-height: 1.28; letter-spacing: -.025em; }
+.prod li::before { content: ""; position: absolute; left: 0; top: 23px; width: 16px; height: 16px; background: var(--tinta); }
+.prod .nota { margin: 40px 0 26px; font-weight: 500; font-size: 38px; line-height: 1.24; letter-spacing: -.012em; color: rgba(22,22,23,.86); text-wrap: balance; }
+.prod .botao { color: var(--papel); font-size: 52px; height: 144px; }
+.prod .botao::before { background: var(--tinta); }
+.prod .botao.leve { color: var(--tinta); }
+.prod .botao.leve::before { background: none; border: 6px solid var(--tinta); box-shadow: none; }
+.preco { position: absolute; right: -6px; top: -118px; width: 320px; transform-origin: 78% 6%; --g: -21deg; rotate: var(--g); }
+.preco img { display: block; width: 100%; height: auto; filter: drop-shadow(10px 12px 0 rgba(0,0,0,.34)); }
+.preco b { position: absolute; left: 6%; top: 47%; width: 74%; text-align: center; rotate: 25deg; font-weight: 800; font-size: 58px; line-height: 1; letter-spacing: -.05em; color: var(--tinta); white-space: nowrap; }
+.js [data-viu].viu .preco { animation: balanca 900ms steps(9, end) both; animation-delay: calc(var(--i, 0) * 66ms + 200ms); }
+.prod.dois { --g: 1deg; margin-top: 150px; }
+.prod.dois h3 { font-size: 90px; }
+.prod .anzol { right: 52px; top: -150px; width: 170px; rotate: 9deg; }
+.prod.dois .preco { right: 250px; top: -96px; width: 250px; --g: -30deg; }
+.prod.dois .preco b { font-size: 45px; }
+
+/* tela 6 · pra quem é */
+.s-pra { padding-bottom: 210px; }
+.lista { list-style: none; padding: 0; margin: 58px 0 0; display: grid; gap: 34px; max-width: 640px; }
+.lista li { position: relative; padding-left: 104px; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.lista .traco { left: 0; top: -2px; }
+.s-pra .pensa { right: 26px; bottom: -280px; width: 400px; z-index: 3; }
+.s-nao { padding-top: 150px; }
+
+/* tela 7 · garantia e dúvidas */
+.s-gar .escudo { right: 24px; top: 486px; width: 300px; }
+.s-gar .escudo .traco { left: 0; top: 0; width: 100%; height: auto; }
+.s-gar .txt { margin-top: 36px; max-width: 520px; }
+.faq { margin-top: 110px; display: grid; gap: 26px; }
+.faq details { position: relative; isolation: isolate; color: var(--tinta); rotate: var(--g, -.5deg); }
+.faq details::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel); box-shadow: 9px 10px 0 rgba(0,0,0,.42); filter: url(#borda-2); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 132px; padding: 30px 34px 34px; font-weight: 700; font-size: 50px; line-height: 1.04; letter-spacing: -.04em; cursor: pointer; list-style: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-weight: 500; font-size: 84px; line-height: .6; transition: rotate 120ms steps(3, end); }
+.faq details[open] summary::after { rotate: 45deg; }
+.faq summary:focus-visible { outline: 6px solid var(--azul); outline-offset: 4px; }
+.faq details p { padding: 0 34px 38px; font-weight: 500; font-size: 42px; line-height: 1.24; letter-spacing: -.012em; color: rgba(22,22,23,.88); }
+.faq details[open] p { animation: carimbo 134ms linear both; transform-origin: 20% 50%; }
+
+/* tela 8 · chamada final */
+.s-fim { padding-bottom: 250px; }
+.s-fim .festa { position: relative; width: 690px; margin: 30px auto 0; }
+.s-fim .papeis { position: absolute; left: 50%; top: 46%; width: 0; height: 0; }
+.s-fim .papeis i { position: absolute; left: -17px; top: -11px; width: 34px; height: 22px; background: var(--papel); opacity: 0; }
+.s-fim .papeis i:nth-child(3n) { background: var(--azul); }
+.s-fim .papeis i:nth-child(4n) { width: 22px; height: 22px; }
+.js .s-fim.viu .papeis i { animation: voa 1100ms steps(14, end) both; animation-delay: calc(330ms + var(--j) * 24ms); }
+.s-fim .aviso { margin-top: 40px; }
+.s-fim .botao { margin-top: 0; }
+.ou { margin-top: 62px; font-weight: 500; font-size: 46px; line-height: 1.5; letter-spacing: -.015em; color: rgba(244,241,234,.92); }
+.ou a { color: inherit; text-decoration: none; }
+.ou .fita { font-size: 46px; margin: 0 8px; --g: -2deg; padding: 10px 18px 14px; box-shadow: 7px 8px 0 rgba(0,0,0,.38); }
+.ou a:focus-visible { outline: 6px solid var(--azul); outline-offset: 8px; }
+.pe { margin-top: 130px; display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 32px; letter-spacing: -.02em; opacity: .7; }
+.pe i { width: 16px; height: 16px; background: var(--azul); }
+
+/* tela 9 · barra de compra presa no pé do celular */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--papel); transform: translateY(112%); visibility: hidden; transition: transform 200ms steps(5, end), visibility 0s linear 200ms; box-shadow: 0 -8px 0 rgba(0,0,0,.34); }
+.barra.mostra { transform: none; visibility: visible; transition: transform 200ms steps(5, end), visibility 0s; }
+.barra-d { display: flex; align-items: center; justify-content: space-between; gap: 30px; width: 1080px; margin: 0 auto; zoom: var(--u); padding: 22px 60px 26px 84px; color: var(--tinta); }
+.barra-d b { display: block; font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.barra-d span { display: block; margin-top: 8px; font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; color: rgba(22,22,23,.84); }
+.barra .botao { flex: none; width: 330px; height: 112px; font-size: 50px; color: var(--papel); }
+.barra .botao::before { background: var(--tinta); box-shadow: 8px 9px 0 var(--azul); }
+
+.capt [data-viu] .r, .capt .papeis i { opacity: 1 !important; animation: none !important; }
+.capt .papeis i { opacity: 0 !important; }
+.capt .traco path { stroke-dashoffset: 0 !important; animation: none !important; }
+.capt .preco, .capt .ferve, .capt .traco { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-viu] .r { opacity: 1 !important; animation: none !important; }
+  .js [data-viu] .traco path { stroke-dashoffset: 0 !important; animation: none !important; }
+  .ferve, .vivo .traco, .preco, .papeis i, .visor .cursor, .faq details[open] p { animation: none !important; }
+  .barra, .barra.mostra, .faq summary::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="papel" aria-hidden="true"></div>
+<div class="clarao" aria-hidden="true"></div>
+
+<svg class="filtros" aria-hidden="true" focusable="false">
+  <!-- borda de tinta em papel: o letreiro troca de filtro a cada 3 quadros -->
+  <filter id="borda-0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="borda-1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="9" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="borda-2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="16" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<main>
+<section class="gancho" aria-labelledby="titulo">
+  <div class="palco">
+    <div class="tudo">
+      <p class="assinatura"><i aria-hidden="true"></i>@marllongabrel</p>
+      <h1 class="letreiro" id="titulo">
+        <span class="l l1">pra quê</span>
+        <span class="l l2">bater cabeça</span>
+        <span class="l l3">editando</span>
+        <span class="l l4">vídeo?</span>
+      </h1>
+      <p class="tira">12 estilos prontos</p>
+      <svg class="riscos-t" id="riscos-t" width="1080" height="800" aria-hidden="true"></svg>
+
+      <div class="cena">
+        <div class="cam" data-p="16"><svg class="tracos" id="riscos" width="1080" height="900" aria-hidden="true"></svg></div>
+        <div class="cam" data-p="10">
+          <button class="boneco" id="boneco" type="button" aria-label="fazer ele bater a cabeça no teclado de novo">
+            <img class="p1" src="midia/pose-1.webp" width="642" height="646" alt="Marllon em 3D, de óculos e fone azul no pescoço, puxando o cabelo de raiva" decoding="async">
+            <img class="p2" src="midia/pose-2.webp" width="605" height="570" alt="" decoding="async">
+            <img class="p3" src="midia/pose-3.webp" width="615" height="545" alt="" decoding="async">
+            <img class="pj" src="midia/joinha.webp" width="613" height="643" alt="" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <div class="cam" data-p="14"><img class="teclado" id="teclado" src="midia/teclado.webp" width="666" height="313" alt="" decoding="async"></div>
+        <div class="cam" data-p="10"><div class="frente" id="frente" aria-hidden="true"><img class="p3" src="midia/pose-3.webp" width="615" height="545" alt="" decoding="async"></div></div>
+        <div class="cam" data-p="18"><svg class="tracos" id="tonto" width="1080" height="900" aria-hidden="true"></svg></div>
+        <div class="cam" data-p="20"><svg class="tracos" id="riscos-cel" width="1080" height="900" aria-hidden="true"></svg></div>
+        <div class="cam" data-p="22">
+          <div class="cel" id="cel">
+            <img src="midia/celular.webp" width="346" height="647" alt="" decoding="async">
+            <div class="tela">
+              <video id="vid" src="midia/estilos.mp4" poster="midia/estilos-capa.jpg" muted playsinline loop autoplay preload="auto" width="272" height="580" aria-label="Trechos de seis dos doze estilos, um depois do outro"></video>
+            </div>
+            <span class="rotulo" id="rotulo" aria-hidden="true">reels viral</span>
+            <button class="cel-toque" id="cel-toque" type="button" aria-label="ver o próximo estilo"></button>
+          </div>
+        </div>
+        <div class="cam" id="cam-teclas" data-p="34"></div>
+        <div class="cam" id="cam-voo" data-p="26"></div>
+      </div>
+    </div>
+
+    <div class="fecho">
+      <p class="aviso">precisa do Claude Code pago (assinatura separada) e de gravar a tua voz.</p>
+      <a class="botao" id="botao" href="https://pay.hotmart.com/Q108997036B?checkoutMode=10">quero os 12 estilos — R$&nbsp;47</a>
+    </div>
+  </div>
+</section>
+
+<div class="rolo">
+
+<!-- tela 2 · prova: os 12 estilos -->
+<section class="sec s-estilos" id="estilos" data-viu aria-labelledby="t-estilos">
+  <p class="rot r"><i aria-hidden="true"></i>a prova</p>
+  <h2 class="tit" id="t-estilos">
+    <span class="l r" style="font-size:118px;--i:1">olha os</span>
+    <span class="l r" style="font-size:330px;--i:3">12</span>
+    <span class="l r" style="font-size:150px;--i:5">estilos.</span>
+  </h2>
+  <div class="solto aponta r r-dir" style="--i:6"><img class="ads ferve" data-toca src="midia/pose-aponta.webp" width="660" height="642" alt="Marllon em 3D apontando pro número 12" loading="lazy" decoding="async"></div>
+  <div class="dica"><p class="fita r" style="--i:8">arrasta pro lado</p>
+  <svg class="traco seta-dica" width="170" height="80" aria-hidden="true"><path pathLength="1" style="--i:10" d="M6 30C50 6 104 8 150 40" stroke="#F4F1EA" stroke-width="12"/><path pathLength="1" style="--i:12" d="M150 40L104 44M150 40L128 2" stroke="#F4F1EA" stroke-width="12"/></svg></div>
+
+  <div class="deck" id="deck" tabindex="0" role="region" aria-label="Os 12 estilos. Arrasta pro lado pra ver todos.">
+    <article class="carta r r-dir" style="--i:9;--g:-1.4deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-reels-dinamico.jpg" src="midia/e-reels-dinamico.mp4" width="360" height="640" aria-label="Trecho do estilo reels dinâmico"></video></div><p class="nome"><span>01</span>reels dinâmico</p></article>
+    <article class="carta r r-dir" style="--i:11;--g:1.2deg"><div class="quadro ficha"><span class="num" aria-hidden="true">02</span><div><h3>colagem editorial</h3><p>recorte de papel, contorno grosso e grifo. o explicador.</p></div></div><p class="nome"><span>02</span>colagem editorial</p></article>
+    <article class="carta" style="--g:-1deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-lettering-comercial.jpg" src="midia/e-lettering-comercial.mp4" width="360" height="640" aria-label="Trecho do estilo lettering comercial"></video></div><p class="nome"><span>03</span>lettering comercial</p></article>
+    <article class="carta" style="--g:1.5deg"><div class="quadro ficha"><span class="num" aria-hidden="true">04</span><div><h3>comercial de app</h3><p>o celular na tela, com o teu app dentro.</p></div></div><p class="nome"><span>04</span>comercial de app</p></article>
+    <article class="carta" style="--g:-1.3deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-vidro-liquido.jpg" src="midia/e-vidro-liquido.mp4" width="360" height="640" aria-label="Trecho do estilo vidro líquido"></video></div><p class="nome"><span>05</span>vidro líquido</p></article>
+    <article class="carta" style="--g:1deg"><div class="quadro ficha"><span class="num" aria-hidden="true">06</span><div><h3>tipografia cinética</h3><p>o texto se move no ritmo da fala.</p></div></div><p class="nome"><span>06</span>tipografia cinética</p></article>
+    <article class="carta" style="--g:-1.2deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-reels-viral.jpg" src="midia/e-reels-viral.mp4" width="360" height="640" aria-label="Trecho do estilo reels viral"></video></div><p class="nome"><span>07</span>reels viral</p></article>
+    <article class="carta" style="--g:1.4deg"><div class="quadro ficha"><span class="num" aria-hidden="true">08</span><div><h3>colagem escura</h3><p>fundo preto, colagem e lettering. clima de trailer.</p></div></div><p class="nome"><span>08</span>colagem escura</p></article>
+    <article class="carta" style="--g:-1deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-motion-minimal.jpg" src="midia/e-motion-minimal.mp4" width="360" height="640" aria-label="Trecho do estilo motion minimal"></video></div><p class="nome"><span>09</span>motion minimal</p></article>
+    <article class="carta" style="--g:1.2deg"><div class="quadro ficha"><span class="num" aria-hidden="true">10</span><div><h3>sitcom</h3><p>anúncio em formato de episódio, com cartão de nome.</p></div></div><p class="nome"><span>10</span>sitcom</p></article>
+    <article class="carta" style="--g:-1.4deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-propaganda-minimalista.jpg" src="midia/e-propaganda-minimalista.mp4" width="360" height="640" aria-label="Trecho do estilo propaganda minimalista"></video></div><p class="nome"><span>11</span>propaganda minimalista</p></article>
+    <article class="carta" style="--g:1deg"><div class="quadro ficha"><span class="num" aria-hidden="true">12</span><div><h3>edição simples</h3><p>corta pausa, acha a batida e legenda o vídeo que tu já gravou.</p></div></div><p class="nome"><span>12</span>edição simples</p></article>
+  </div>
+  <p class="txt r" style="--i:13">todos já vêm montados. tu troca o texto, grava a voz e renderiza.</p>
+</section>
+
+<!-- tela 3 · quem fala -->
+<section class="sec clara s-quem" id="quem" data-viu aria-labelledby="t-quem">
+  <div class="filete" aria-hidden="true"></div><div class="folha" aria-hidden="true"></div>
+  <p class="rot r"><i aria-hidden="true"></i>quem fala</p>
+  <h2 class="tit" id="t-quem">
+    <span class="l r" style="font-size:130px;--i:1">sou o</span>
+    <span class="l r" style="font-size:234px;--i:3">marllon.</span>
+  </h2>
+  <p class="fita r" style="--i:5">estrategista e chefe de marketing</p>
+  <div class="dupla">
+    <div class="apresenta r r-esq" style="--i:6"><img class="ads ferve" data-toca src="midia/pose-apresenta.webp" width="603" height="640" alt="Marllon em 3D, de óculos e fone azul no pescoço, apresentando com as mãos abertas" loading="lazy" decoding="async"></div>
+    <div class="fatos">
+      <p class="fato r" style="--i:8;--g:1.4deg"><b>+6 anos</b><span>em marketing e tráfego pago</span></p>
+      <p class="fato r" style="--i:10;--g:-1.2deg"><b>2018</b><span>designer desde então</span></p>
+    </div>
+  </div>
+  <div class="fatos largos">
+    <p class="fato r" style="--i:12;--g:-.8deg"><b>SP · Gravataí · Manaus</b><span>onde ficam as marcas que eu já atendi</span></p>
+    <p class="fato r" style="--i:14;--g:.9deg"><b>Agente 01</b><span>o curso que eu criei. e mais agentes de IA e automações.</span></p>
+  </div>
+</section>
+
+<!-- tela 4 · a virada -->
+<section class="sec s-virada" id="virada" aria-labelledby="t-virada">
+  <div data-viu>
+  <p class="rot r"><i aria-hidden="true"></i>a virada</p>
+  <h2 class="tit" id="t-virada">
+    <span class="l r" style="font-size:118px;--i:1">troquei a</span>
+    <span class="l r" style="font-size:236px;margin-top:22px;--i:3">edição</span>
+    <span class="l r" style="font-size:152px;margin-top:52px;--i:5">por sistema.</span>
+  </h2>
+  </div>
+  <div class="passos" data-viu>
+    <svg class="traco setas" width="912" height="1580" aria-hidden="true">
+      <path pathLength="1" style="--i:5" d="M356 318C470 300 600 330 668 430" stroke="#2E6FE6" stroke-width="15"/>
+      <path pathLength="1" style="--i:8" d="M668 430L590 414M668 430L674 348" stroke="#2E6FE6" stroke-width="15"/>
+      <path pathLength="1" style="--i:15" d="M640 1010C640 1110 590 1170 476 1196" stroke="#2E6FE6" stroke-width="15"/>
+      <path pathLength="1" style="--i:18" d="M476 1196L546 1150M476 1196L540 1238" stroke="#2E6FE6" stroke-width="15"/>
+    </svg>
+    <div class="solto mic r r-esq" style="--i:1"><img class="ads ferve" data-toca style="--g:-4deg" src="midia/microfone.webp" width="219" height="514" alt="" loading="lazy" decoding="async"></div>
+    <p class="etq e1 r" style="--i:4"><span>1</span>tua voz</p>
+    <div class="solto note r r-dir" style="--i:9"><div class="corpo"><img class="ads" src="midia/notebook.webp" width="590" height="431" alt="" loading="lazy" decoding="async"><div class="visor" aria-hidden="true"><span>&gt; monta meu vídeo</span><span>texto ok · voz ok</span><span>renderizando<i class="cursor"></i></span></div></div></div>
+    <p class="etq e2 r" style="--i:13"><span>2</span>Claude Code</p>
+    <div class="solto fone r r-esq" style="--i:19"><div class="corpo"><img src="midia/celular.webp" width="346" height="647" alt="" loading="lazy" decoding="async"><div class="tela"><video data-auto muted playsinline loop preload="none" poster="midia/estilos-capa.jpg" src="midia/estilos.mp4" width="272" height="580" aria-label="Vídeo pronto passando no celular"></video></div></div></div>
+    <p class="etq e3 r" style="--i:23"><span>3</span>vídeo pronto</p>
+  </div>
+  <div data-viu><p class="txt r">sem montar animação quadro a quadro na mão.</p></div>
+</section>
+
+<!-- tela 5 · produtos -->
+<section class="sec s-prod" id="produtos" aria-labelledby="t-prod">
+  <div data-viu>
+  <p class="rot r"><i aria-hidden="true"></i>o que tu leva</p>
+  <h2 class="tit" id="t-prod">
+    <span class="l r" style="font-size:150px;--i:1">escolhe</span>
+    <span class="l r" style="font-size:250px;--i:3">o teu.</span>
+  </h2>
+  </div>
+  <div data-viu><article class="prod um r r-baixo">
+    <div class="preco" style="--i:6" aria-hidden="true"><img src="midia/etiqueta.webp" width="332" height="389" alt="" loading="lazy" decoding="async"><b>R$&nbsp;47</b></div>
+    <h3>Studio Master</h3>
+    <ul>
+      <li>12 estilos de vídeo prontos</li>
+      <li>pagamento único de R$&nbsp;47</li>
+      <li>garantia de 7 dias</li>
+    </ul>
+    <p class="nota">precisa do Claude Code pago (assinatura separada) e de gravar a tua voz.</p>
+    <a class="botao" id="compra-1" href="https://pay.hotmart.com/Q108997036B?checkoutMode=10">quero os 12 estilos — R$&nbsp;47</a>
+  </article></div>
+  <div data-viu><article class="prod dois r r-baixo">
+    <div class="solto anzol" aria-hidden="true"><img class="ads ferve" data-toca style="--g:4deg" src="midia/gancho.webp" width="233" height="369" alt="" loading="lazy" decoding="async"></div>
+    <div class="preco" style="--i:2" aria-hidden="true"><img src="midia/etiqueta.webp" width="332" height="389" alt="" loading="lazy" decoding="async"><b>R$&nbsp;19</b></div>
+    <h3>Ganchos &amp; Capas</h3>
+    <ul>
+      <li>50 ganchos + 10 capas</li>
+      <li>pagamento único de R$&nbsp;19</li>
+    </ul>
+    <p class="nota">é complemento do Studio Master, que precisa do Claude Code pago (assinatura separada). dá pra levar junto no checkout dele.</p>
+    <a class="botao leve" href="https://go.hotmart.com/T109017432C">quero só os ganchos — R$&nbsp;19</a>
+  </article></div>
+</section>
+
+<!-- tela 6 · pra quem é e pra quem não é -->
+<section class="sec clara s-pra" id="pra-quem" data-viu aria-labelledby="t-pra">
+  <div class="filete" aria-hidden="true"></div><div class="folha" aria-hidden="true"></div>
+  <p class="rot r"><i aria-hidden="true"></i>é pra ti?</p>
+  <h2 class="tit" id="t-pra">
+    <span class="l r" style="font-size:150px;--i:1">é pra ti</span>
+    <span class="l r" style="font-size:250px;--i:3">se tu</span>
+  </h2>
+  <ul class="lista">
+    <li class="r" style="--i:5"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:6" d="M8 36L28 58L68 8" stroke="#2E6FE6" stroke-width="14"/></svg>posta toda semana</li>
+    <li class="r" style="--i:8"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:9" d="M8 36L28 58L68 8" stroke="#2E6FE6" stroke-width="14"/></svg>quer parar de depender de editor</li>
+  </ul>
+  <div class="solto pensa r r-dir" style="--i:10"><img class="ads ferve" data-toca src="midia/pose-pensa.webp" width="431" height="639" alt="Marllon em 3D pensando, com a mão no queixo" loading="lazy" decoding="async"></div>
+</section>
+<section class="sec s-nao" data-viu aria-labelledby="t-nao">
+  <h2 class="tit" id="t-nao">
+    <span class="l r" style="font-size:150px;--i:1">não é</span>
+    <span class="l r" style="font-size:250px;--i:3">se tu</span>
+  </h2>
+  <ul class="lista">
+    <li class="r" style="--i:5"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:6" d="M10 8L62 58" stroke="#F4F1EA" stroke-width="14"/><path pathLength="1" style="--i:8" d="M62 8L10 58" stroke="#F4F1EA" stroke-width="14"/></svg>não quer assinar o Claude Code</li>
+    <li class="r" style="--i:9"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:10" d="M10 8L62 58" stroke="#F4F1EA" stroke-width="14"/><path pathLength="1" style="--i:12" d="M62 8L10 58" stroke="#F4F1EA" stroke-width="14"/></svg>não quer gravar a própria voz</li>
+  </ul>
+</section>
+
+<!-- tela 7 · garantia e dúvidas -->
+<section class="sec s-gar" id="garantia" aria-labelledby="t-gar">
+  <div data-viu>
+  <p class="rot r"><i aria-hidden="true"></i>garantia</p>
+  <h2 class="tit" id="t-gar">
+    <span class="l r" style="font-size:250px;--i:1">7 dias</span>
+    <span class="l r" style="font-size:104px;--i:3">de garantia.</span>
+  </h2>
+  <div class="solto escudo r r-pop" style="--i:5"><img class="ads ferve" data-toca style="--g:5deg" src="midia/escudo.webp" width="416" height="485" alt="" loading="lazy" decoding="async"><svg class="traco" viewBox="0 0 400 466" aria-hidden="true"><path pathLength="1" style="--i:9" d="M112 212L164 268L262 138" stroke="#161617" stroke-width="26"/></svg></div>
+  <p class="txt r" style="--i:6">não gostou, devolve.</p>
+  </div>
+  <div class="faq" data-viu>
+    <p class="rot r"><i aria-hidden="true"></i>dúvidas</p>
+    <details class="r" style="--i:1;--g:-.6deg"><summary>precisa do Claude pago?</summary><p>sim. o Claude Code é pago e a assinatura é separada: não vem no Studio Master.</p></details>
+    <details class="r" style="--i:3;--g:.5deg"><summary>qual computador?</summary><p>16 GB de RAM é o recomendado pra renderizar.</p></details>
+    <details class="r" style="--i:5;--g:-.4deg"><summary>preciso aparecer?</summary><p>não. tu só grava a tua voz.</p></details>
+    <details class="r" style="--i:7;--g:.6deg"><summary>e se eu não gostar?</summary><p>tem 7 dias de garantia. pede o reembolso e devolve.</p></details>
+  </div>
+</section>
+
+<!-- tela 8 · chamada final -->
+<section class="sec s-fim" id="fim" data-viu aria-labelledby="t-fim">
+  <h2 class="tit" id="t-fim">
+    <span class="l r" style="font-size:130px;--i:1">chega de</span>
+    <span class="l r" style="font-size:238px;--i:3">bater</span>
+    <span class="l r" style="font-size:238px;--i:5">cabeça.</span>
+  </h2>
+  <div class="festa">
+    <div class="papeis" aria-hidden="true"></div>
+    <div class="r r-baixo" style="--i:6"><img class="ads ferve" data-toca src="midia/joinha.webp" width="613" height="643" alt="Marllon em 3D fazendo joinha com as duas mãos" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="aviso r" style="--i:9">precisa do Claude Code pago (assinatura separada) e de gravar a tua voz.</p>
+  <a class="botao r" style="--i:10" id="compra-fim" href="https://pay.hotmart.com/Q108997036B?checkoutMode=10">quero os 12 estilos — R$&nbsp;47</a>
+  <p class="ou r" style="--i:12">ou comenta <a href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener"><span class="fita">MOTION</span> no meu Instagram</a></p>
+  <p class="pe"><i aria-hidden="true"></i>@marllongabrel · studio master</p>
+</section>
+
+</div>
+
+</main>
+
+<!-- tela 9 · barra de compra presa no pé -->
+<div class="barra" id="barra">
+  <div class="barra-d">
+    <p><b>Studio Master · R$&nbsp;47</b><span>precisa do Claude Code pago</span></p>
+    <a class="botao" href="https://pay.hotmart.com/Q108997036B?checkoutMode=10">comprar</a>
+  </div>
+</div>
+
+<div class="grao" aria-hidden="true"></div>
+
+<script>
+(() => {
+  "use strict";
+  const D = document, R = D.documentElement;
+  const $ = (s) => D.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  const consulta = new URLSearchParams(location.search);
+  // ?f=NN desenha um quadro parado (30 quadros por segundo): serve pra conferir e gravar a prévia
+  const CAPT = consulta.has("f") ? Number(consulta.get("f")) : null;
+  const PARADO = CAPT === null && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const gancho = $(".gancho"), tudo = $(".tudo"), papel = $(".papel"), clarao = $(".clarao"), grao = $(".grao");
+  const letreiro = $(".letreiro"), linhas = [...D.querySelectorAll(".letreiro .l")], tira = $(".tira");
+  const boneco = $("#boneco"), frente = $("#frente"), teclado = $("#teclado");
+  const poses = { 1: boneco.querySelector(".p1"), 2: boneco.querySelector(".p2"), 3: boneco.querySelector(".p3"), j: boneco.querySelector(".pj") };
+  const cel = $("#cel"), vid = $("#vid"), rotulo = $("#rotulo"), botao = $("#botao");
+  const svgRiscos = $("#riscos"), svgTonto = $("#tonto"), svgCel = $("#riscos-cel"), svgTitulo = $("#riscos-t");
+  const camTeclas = $("#cam-teclas"), camVoo = $("#cam-voo");
+
+  // ───────── medidas: 1 unidade do quadro 1080 = --u px; a cena encolhe (--k) em tela baixa ─────────
+  function mede() {
+    const u = Math.min(R.clientWidth, 540) / 1080;
+    R.style.setProperty("--u", u.toFixed(5));
+    const H = gancho.clientHeight / u;
+    const livre = H - 745 - 332; // do pé do letreiro (com respiro) até o topo do fecho
+    const k = Math.max(0.62, Math.min(1.04, livre / 900));
+    R.style.setProperty("--H", H.toFixed(1));
+    R.style.setProperty("--k", k.toFixed(4));
+    R.style.setProperty("--folga", (Math.max(0, livre - 900 * k) * 0.35).toFixed(1));
+    R.classList.add("medido");
+  }
+  mede();
+  addEventListener("resize", mede);
+
+  // ───────── ferramentas ─────────
+  /** Número fixo entre 0 e 1 por semente: o "acaso" é sempre o mesmo. */
+  const acaso = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const expo = (t) => 1 - Math.pow(1 - lim(t), 4);
+  const em = (lista, d) => (d >= 0 && d < lista.length ? lista[d] : undefined);
+  const AZUL = "#2E6FE6", PAPEL = "#F4F1EA";
+
+  // ───────── linha do tempo da entrada (quadros a 30/s) ─────────
+  const T = { bonc: 60, sobe: 74, faixa: 70, teclas: 72, riscos: 74, cel: 78, rot: 85, fim: 96 };
+  /** Cabeçadas: as três da entrada e as que o toque (ou o relógio) agenda depois. */
+  const impactos = [
+    { em: 13, forca: 9, n: 2, k: 1 },
+    { em: 27, forca: 12, n: 3, k: 1.12 },
+    { em: 40, forca: 24, n: 8, k: 1.45, ult: true },
+  ];
+  const ENTRA_LINHA = [0, 13, 27, 40];
+  const ultimo = (f) => { let r = null; impactos.forEach((i, a) => { if (f >= i.em) r = { i, a, d: f - i.em }; }); return r; };
+
+  function poseEm(f) {
+    let p = 1;
+    for (const i of impactos) {
+      if (f >= i.em - 3 && f < i.em) p = 2;
+      else if (f >= i.em && (i.ult ? f < T.sobe : f <= i.em + 3)) p = 3;
+      else if (!i.ult && f >= i.em + 4 && f <= i.em + 5) p = 2;
+    }
+    if (f >= T.sobe && f < T.sobe + 2) p = 2;
+    return p;
+  }
+
+  // ───────── traço à mão ─────────
+  const traco = (x0, y0, x1, y1, torto, cor, larg, mostra = 1) => {
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, c = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const qx = mx - ((y1 - y0) / c) * torto, qy = my + ((x1 - x0) / c) * torto;
+    return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${cor}" stroke-width="${larg}" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${(1 - mostra).toFixed(3)}"/>`;
+  };
+  const poe = (svg, html) => { if (svg.__h !== html) { svg.__h = html; svg.innerHTML = html; } };
+
+  // ───────── teclas ─────────
+  /** Teclas paradas no ar: [recorte, x, y, giro, escala]. */
+  const PARADAS = [[7, 92, 128, -22, 0.68], [4, 44, 592, 30, 0.5], [8, 986, 874, -30, 0.6], [3, 640, 74, 18, 0.44]];
+  const paradas = PARADAS.map(([n]) => {
+    const im = new Image();
+    im.src = `midia/tecla-${n}.webp`; im.alt = ""; im.className = "tk"; im.decoding = "async"; im.style.visibility = "hidden";
+    camTeclas.appendChild(im);
+    return im;
+  });
+  const pulos = paradas.map(() => -99);
+  paradas.forEach((im, j) => im.addEventListener("pointerdown", () => { if (quadro >= T.fim && quadro - pulos[j] > 18) pulos[j] = quadro; }));
+
+  const voando = new Map();
+  const teclaQueVoa = (chave, n) => {
+    let im = voando.get(chave);
+    if (!im) { im = new Image(); im.src = `midia/tecla-${n}.webp`; im.alt = ""; im.className = "voo"; camVoo.appendChild(im); voando.set(chave, im); }
+    return im;
+  };
+  const bonc = teclaQueVoa("bonc", 7);
+
+  // ───────── estilos que passam no celular ─────────
+  const NOMES = ["reels viral", "lettering comercial", "propaganda minimalista", "reels dinâmico", "vidro líquido", "motion minimal"];
+  const PASSO = 1.5, VOLTA = NOMES.length * PASSO;
+  let estilo = 0, trocouEm = T.rot, celLigou = false;
+  if (CAPT !== null) { // na captura o vídeo vira quadro parado, pra cada quadro sair igual toda vez
+    const im = new Image(); im.alt = ""; vid.replaceWith(im); vid.__parado = im;
+  }
+
+  // ───────── o quadro: tudo é função de f (mais as cabeçadas agendadas) ─────────
+  let quadro = -1, joia = false, joiaEm = -99, bordaFerve = true;
+
+  function desenha(f) {
+    quadro = f;
+    const u3 = Math.floor(f / 3), vivo = !PARADO;
+    const imp = ultimo(f);
+    const d = imp ? imp.d : -1;
+    const assentou = f >= T.fim;
+
+    // fundo: a folha muda de posição a cada 4 quadros, o grão a cada 2, a borda do letreiro a cada 3
+    if (vivo) {
+      const [px, py, pg] = [[0, 0, 0], [-6, 4, 0.5], [4, -5, -0.4]][Math.floor(f / 4) % 3];
+      papel.style.transform = `translate(${px}px, ${py}px) rotate(${pg}deg)`;
+      const g = Math.floor(f / 2);
+      grao.style.transform = `translate(${Math.round(acaso(g) * 120 - 60)}px, ${Math.round(acaso(g + 50) * 120 - 60)}px)`;
+      if (bordaFerve) letreiro.style.filter = `url(#borda-${u3 % 3})`;
+    }
+    clarao.style.opacity = imp && d === 0 && imp.i.forca ? (imp.i.ult ? 0.12 : 0.06) : 0;
+
+    // tranco da tela na cabeçada
+    const forca = !imp || d > 5 ? 0 : imp.i.forca * (1 - d / 6);
+    const soco = imp && imp.i.forca ? (em([0.024, 0.012, 0.004], d) ?? 0) * (imp.i.ult ? 1.6 : 1) : 0;
+    tudo.style.transform = forca || soco ? `translate(${((acaso(f * 3 + 1) - 0.5) * 2 * forca).toFixed(1)}px, ${((acaso(f * 3 + 2) - 0.5) * 2 * forca).toFixed(1)}px) scale(${1 + soco})` : "";
+
+    // letreiro: cada linha bate como carimbo em 3 quadros e leva o tranco das cabeçadas seguintes
+    linhas.forEach((el, n) => {
+      const dl = f - ENTRA_LINHA[n];
+      el.style.visibility = dl < 0 ? "hidden" : "visible";
+      if (dl < 0) return;
+      const tranco = impactos.reduce((s, i) => s + (i.forca && i.em > ENTRA_LINHA[n] ? (em([10, 4], f - i.em) ?? 0) : 0), 0);
+      el.style.transform = `translateY(${tranco}px) rotate(${em([-2.2, 0.9, -0.3], dl) ?? 0}deg) scale(${em([1.2, 1.06, 0.985], dl) ?? 1})`;
+    });
+    const dt = f - T.faixa;
+    tira.style.visibility = dt < 0 ? "hidden" : "visible";
+    if (dt >= 0) tira.style.transform = `translate(-50%, -50%) rotate(${4 + (em([-7, 2], dt) ?? 0) + (vivo ? (acaso(Math.floor(f / 4) + 90) - 0.5) * 0.5 : 0)}deg) scale(${em([1.5, 1.14, 0.97], dt) ?? 1})`;
+
+    // os dois riscos ao lado do "vídeo?", refeitos com tremor novo a cada 3 quadros
+    const sr = assentou && vivo ? u3 : 0;
+    poe(svgTitulo, [[880, 690, 936, 610, PAPEL], [964, 720, 1036, 650, AZUL]].map(([x0, y0, x1, y1, cor], i) => {
+      const dr = f - (T.riscos + i * 3);
+      if (dr < 0) return "";
+      const t = (s) => (acaso(sr * 7 + i * 13 + s) - 0.5) * 7;
+      return traco(x0 + t(1), y0 + t(2), x1 + t(3), y1 + t(4), (acaso(sr * 5 + i + 60) - 0.5) * 18, cor, 13, lim((dr + 1) / 3));
+    }).join(""));
+
+    // personagem: troca de pose é stop motion, todas presas no mesmo ponto (a cintura)
+    let pose = poseEm(f);
+    if (pose === 1 && joia && assentou) pose = "j";
+    for (const p in poses) poses[p].style.visibility = String(pose) === p ? "visible" : "hidden";
+    frente.style.visibility = pose === 3 ? "visible" : "hidden";
+    const prox = impactos.find((i) => i.em > f);
+    const sobe = pose === 1 && prox && prox.em - f <= 8 ? 1 : 0;
+    const bate = pose === 3 ? (em([30, 12, 0], d) ?? 0) : 0;
+    const amassa = pose === 3 && d === 0 ? 0.92 : pose === 3 && d === 1 ? 0.97 : 1;
+    const entra = expo(f / 4);
+    const levanta = imp && !imp.i.ult ? imp.i.em + 6 : T.sobe + 2; // o quadro em que ele volta pra pose 1
+    const estica = pose === "j" ? (em([1.08, 0.97], f - joiaEm) ?? 1) : (em([1.07, 0.97, 1.01], f - levanta) ?? 1);
+    const treme = vivo && (assentou || (pose === 3 && f > 44)) ? (acaso(u3) - 0.5) * 0.9 : 0;
+    const e1 = 1.28 - 0.28 * entra;
+    const tb = `translateY(${bate - sobe * 18}px) rotate(${((1 - entra) * -9 + sobe * -2 + treme).toFixed(2)}deg) scale(${(e1 * (2 - amassa)).toFixed(4)}, ${(e1 * amassa * estica).toFixed(4)})`;
+    boneco.style.transform = tb;
+    frente.style.transform = tb;
+
+    // teclado: sobe na entrada e pula em cada cabeçada
+    const lado = imp && imp.a % 2 === 0 ? 1 : -1;
+    const fervT = vivo && assentou ? (acaso(u3 + 40) - 0.5) * 0.5 : 0;
+    teclado.style.transform = `translateY(${((1 - expo(f / 6)) * 420 + (em([20, 8, -16, -7, 0], d) ?? 0)).toFixed(1)}px) rotate(${(6 + (em([1.6, 0.8, -0.7, 0], d) ?? 0) * lado + fervT).toFixed(2)}deg)`;
+
+    // riscos de impacto em volta dele
+    let rs = "";
+    if (imp && d <= 3 && (imp.i.forca || imp.i.n)) {
+      const forte = imp.i.forca >= 16, sem = imp.a * 50 + Math.floor(d / 2) * 9;
+      (forte ? [-172, -158, -140, -118, -62, -40, -22, -8] : [-165, -146, -34, -15]).forEach((grau, i) => {
+        const a = ((grau + (acaso(sem + i) - 0.5) * 9) * Math.PI) / 180;
+        const r0 = (forte ? 388 : 352) + acaso(sem + i + 20) * 46 + d * 18, r1 = r0 + (forte ? 140 : 90) + acaso(sem + i + 40) * 58;
+        rs += traco(410 + Math.cos(a) * r0, 588 + Math.sin(a) * r0, 410 + Math.cos(a) * r1, 588 + Math.sin(a) * r1, (acaso(sem + i + 60) - 0.5) * 18, i % 3 === 1 ? AZUL : PAPEL, forte ? 14 : 11);
+      });
+    }
+    poe(svgRiscos, rs);
+
+    // espiral de tonto depois da terceira cabeçada, até ele levantar
+    let ts = "";
+    const tt = f - 45;
+    if (tt >= 0 && f < T.sobe) {
+      const pts = [];
+      const mostra = Math.max(2, Math.round(lim(tt / 10) * 44 + 2));
+      for (let i = 0; i < mostra; i++) {
+        const kk = i / 45, a = kk * 2.4 * Math.PI * 2 + u3 * 0.5, r = 9 + kk * 62;
+        pts.push(`${(Math.cos(a) * r * 1.25 + (acaso(u3 * 13 + i) - 0.5) * 5).toFixed(1)},${(Math.sin(a) * r * 0.62 + (acaso(u3 * 17 + i) - 0.5) * 5).toFixed(1)}`);
+      }
+      ts = `<g transform="translate(676 236) rotate(-12)"><polyline points="${pts.join(" ")}" stroke="${PAPEL}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>`;
+    }
+    poe(svgTonto, ts);
+
+    // teclas que voam a cada cabeçada (balística simples, a mesma do vídeo)
+    impactos.forEach((i, a) => {
+      for (let k = 0; k < i.n; k++) {
+        const chave = `${i.em}-${k}`, t = f - i.em;
+        const s = a * 31 + k * 7 + 3, lad = k % 2 === 0 ? -1 : 1;
+        const x = 410 + lad * (60 + acaso(s) * 190) + lad * (5 + acaso(s + 1) * 15) * i.k * t;
+        const y = 630 - (30 + acaso(s + 2) * 14) * i.k * t + 0.5 * 3.1 * t * t;
+        if (t < 0 || y > 1300) { const velho = voando.get(chave); if (velho) { velho.remove(); voando.delete(chave); } continue; }
+        const im = teclaQueVoa(chave, 2 + ((k + a * 3) % 8));
+        im.style.visibility = "visible";
+        im.style.transform = `translate(${(x - 100).toFixed(1)}px, ${(y - 100).toFixed(1)}px) rotate(${((acaso(s + 3) - 0.5) * 34 * t).toFixed(1)}deg) scale(${(0.46 + acaso(s + 4) * 0.2).toFixed(3)})`;
+      }
+    });
+    // a tecla azul que volta e quica na cabeça dele
+    const tbn = f - T.bonc;
+    if (tbn < -9 || tbn > 32) bonc.style.visibility = "hidden"; // some antes de chegar na altura do botão
+    else {
+      const bx = tbn < 0 ? 481 : 481 - tbn * 14, by = tbn < 0 ? 198 + tbn * 68 : 198 - 20 * tbn + 0.5 * 2.6 * tbn * tbn;
+      bonc.style.visibility = "visible";
+      bonc.style.transform = `translate(${(bx - 100).toFixed(1)}px, ${(by - 100).toFixed(1)}px) rotate(${tbn < 0 ? tbn * 9 : tbn * -17}deg) scale(0.62)`;
+    }
+
+    // teclas paradas no ar: entram estourando, boiam aos trancos e pulam no toque
+    paradas.forEach((im, j) => {
+      const [, x, y, giro, esc] = PARADAS[j];
+      const dp = f - (T.teclas + j * 2);
+      im.style.visibility = dp < 0 ? "hidden" : "visible";
+      if (dp < 0) return;
+      const passo = Math.floor(f / 5) * 5;
+      const boia = vivo ? Math.round(Math.sin((passo / 30 / 2.6) * Math.PI * 2 + j * 1.7) * 9) : 0;
+      const tp = f - pulos[j];
+      const pulo = tp >= 0 && tp < 18 ? 27 * tp - 0.5 * 3.1 * tp * tp : 0;
+      const volta = tp >= 0 && tp < 18 ? (tp / 17) * 360 * (j % 2 ? -1 : 1) : 0;
+      im.style.transform = `translate(${x - 100}px, ${(y - 100 + boia - pulo).toFixed(1)}px) rotate(${(giro + volta + (vivo ? (acaso(u3 + j * 11) - 0.5) * 2.4 : 0)).toFixed(1)}deg) scale(${(esc * (em([0.5, 1.25, 0.92], dp) ?? 1)).toFixed(3)})`;
+    });
+
+    // celular: entra pela direita, quica, e bate a cada troca de estilo
+    const dc = f - T.cel;
+    cel.style.visibility = dc < 0 ? "hidden" : "visible";
+    if (dc >= 0) {
+      if (CAPT !== null) {
+        const q = Math.floor(dc / 45);
+        estilo = q % NOMES.length;
+        trocouEm = q === 0 ? T.rot : T.cel + q * 45;
+        vid.__parado.src = `_captura/v/${String((dc % (VOLTA * 30)) + 1).padStart(3, "0")}.jpg`;
+        rotulo.textContent = NOMES[estilo];
+      } else if (!vid.paused || vid.currentTime > 0) {
+        const agora = Math.floor(((vid.currentTime + 0.065) % VOLTA) / PASSO) % NOMES.length;
+        if (agora !== estilo) { estilo = agora; trocouEm = f; rotulo.textContent = NOMES[estilo]; }
+      }
+      const chega = expo(dc / 6), dtr = f - trocouEm, bateu = trocouEm > T.rot ? dtr : 99;
+      const fervC = vivo && assentou ? (acaso(u3 + 80) - 0.5) * 0.7 : 0;
+      cel.style.transform = `translateX(${((1 - chega) * 560).toFixed(1)}px) rotate(${(6 + (1 - chega) * 12 + (estilo % 2 ? 1 : -1) * (em([1.8, 0.7], bateu) ?? 0) + fervC).toFixed(2)}deg) scale(${(1.05 * (em([0.9, 1.06, 0.98], dc - 6) ?? 1) * (1 + (em([0.045, 0.018], bateu) ?? 0))).toFixed(4)})`;
+      rotulo.style.visibility = f < T.rot ? "hidden" : "visible";
+      rotulo.style.transform = `rotate(${-6 + (em([-5, 2], dtr) ?? 0)}deg) scale(${em([1.3, 1.08, 0.98], dtr) ?? 1})`;
+      let rc = "";
+      if (bateu < 4) [-160, -140, -40, -20, 20, 160].forEach((g, i) => {
+        const a = ((g + (acaso(estilo * 9 + i) - 0.5) * 12) * Math.PI) / 180, m = bateu * 11;
+        rc += traco(860 + Math.cos(a) * (250 + m), 430 + Math.sin(a) * (352 + m), 860 + Math.cos(a) * (304 + m), 430 + Math.sin(a) * (422 + m), 4, i % 3 === 1 ? AZUL : PAPEL, 11);
+      });
+      poe(svgCel, rc);
+    }
+  }
+
+  // ───────── cabeçada sob demanda ─────────
+  let proxAuto = T.fim + 200;
+  function cabecada(forte) {
+    const ult = impactos[impactos.length - 1];
+    if (quadro < T.fim || quadro - ult.em < 16 || joia) return false;
+    if (impactos.length > 12) impactos.splice(3, 1);
+    impactos.push({ em: quadro + 3, forca: forte ? 16 : 0, n: forte ? 6 : 3, k: forte ? 1.3 : 1.05 });
+    proxAuto = quadro + 300;
+    return true;
+  }
+  boneco.addEventListener("click", () => { if (cabecada(true) && navigator.vibrate) navigator.vibrate(12); });
+
+  // ───────── botão: ele faz joinha enquanto o dedo ou o mouse está no botão ─────────
+  const liga = () => { if (!joia) { joia = true; joiaEm = quadro; } };
+  const desliga = () => { joia = false; };
+  botao.addEventListener("pointerenter", liga);
+  botao.addEventListener("pointerdown", liga);
+  botao.addEventListener("focus", liga);
+  botao.addEventListener("pointerleave", desliga);
+  botao.addEventListener("blur", desliga);
+  botao.addEventListener("pointercancel", desliga);
+
+  // ───────── toque no celular: próximo estilo ─────────
+  $("#cel-toque").addEventListener("click", () => {
+    if (CAPT !== null) return;
+    if (PARADO && !vid.paused) { vid.pause(); return; }
+    vid.currentTime = (((estilo + 1) % NOMES.length) * PASSO - 0.13 + VOLTA) % VOLTA;
+    vid.play().catch(() => {});
+  });
+
+  // ───────── profundidade: as camadas se deslocam com o mouse, o toque ou a inclinação do aparelho ─────────
+  const cams = [...D.querySelectorAll(".cam")].map((el) => ({ el, p: Number(el.dataset.p) || 0 }));
+  let alvo = [0, 0], pos = [0, 0], rafP = 0;
+  const anda = () => {
+    pos[0] += (alvo[0] - pos[0]) * 0.12; pos[1] += (alvo[1] - pos[1]) * 0.12;
+    for (const c of cams) c.el.style.transform = `translate(${(pos[0] * c.p).toFixed(1)}px, ${(pos[1] * c.p).toFixed(1)}px)`;
+    rafP = Math.abs(alvo[0] - pos[0]) + Math.abs(alvo[1] - pos[1]) > 0.002 ? requestAnimationFrame(anda) : 0;
+  };
+  const mira = (x, y) => { alvo = [lim(x, -1, 1), lim(y, -1, 1)]; if (!rafP) rafP = requestAnimationFrame(anda); };
+  if (!PARADO && CAPT === null) {
+    if (matchMedia("(pointer: fine)").matches) {
+      addEventListener("pointermove", (e) => mira((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2), { passive: true });
+      D.addEventListener("pointerleave", () => mira(0, 0));
+    } else {
+      gancho.addEventListener("touchmove", (e) => { const t = e.touches[0]; mira((t.clientX / innerWidth - 0.5) * 2, (t.clientY / innerHeight - 0.5) * 2); }, { passive: true });
+      gancho.addEventListener("touchend", () => mira(0, 0), { passive: true });
+      // inclinação: só onde o navegador entrega sem pedir permissão (no iPhone fica o toque)
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") {
+        let zero = null;
+        addEventListener("deviceorientation", (e) => {
+          if (e.gamma == null || e.beta == null) return;
+          if (!zero) zero = [e.gamma, e.beta];
+          mira((e.gamma - zero[0]) / 22, (e.beta - zero[1]) / 22);
+        }, { passive: true });
+      }
+    }
+  }
+
+  // ───────── relógio ─────────
+  if (CAPT !== null) {
+    if (CAPT > T.fim + 40) impactos.push({ em: T.fim + 43, forca: 16, n: 6, k: 1.3 }); // a cabeçada do toque, pra aparecer na prévia
+    if (consulta.has("joia")) { joia = true; joiaEm = CAPT - 4; }
+    // conferência da linha do tempo das poses: sobe antes da batida, deita nela, levanta depois da última
+    console.assert(poseEm(0) === 1 && poseEm(11) === 2 && poseEm(13) === 3 && poseEm(20) === 1 && poseEm(T.sobe - 1) === 3 && poseEm(T.sobe) === 2 && poseEm(T.fim) === 1, "linha do tempo das poses");
+    R.classList.add("viu");
+    const pronto = () => { desenha(CAPT); R.setAttribute("data-pronto", "1"); };
+    (D.fonts ? D.fonts.ready : Promise.resolve()).then(pronto, pronto);
+    return;
+  }
+  if (PARADO) { // sem movimento: a tela já assentada, vídeo parado na capa até o toque
+    vid.removeAttribute("autoplay"); vid.pause();
+    desenha(T.fim);
+    return;
+  }
+
+  let t0 = 0, rodando = false, guardado = 0, raf = 0, naTela = true, comecou = false, tique = 0, engasgos = 0;
+  const laco = (agora) => {
+    // aparelho engasgando (25 quadros com mais de 50 ms): a borda do letreiro para de trocar, que é o efeito mais caro
+    if (tique && agora - tique > 50 && ++engasgos > 24) bordaFerve = false;
+    tique = agora;
+    const f = Math.floor((agora - t0) / (1000 / 30));
+    if (f !== quadro) {
+      if (!celLigou && f >= T.cel) { celLigou = true; try { vid.currentTime = 0; } catch (e) {} vid.play().catch(() => {}); }
+      if (f >= proxAuto) cabecada(false);
+      desenha(f);
+    }
+    raf = requestAnimationFrame(laco);
+  };
+  const acorda = () => { if (!comecou || rodando || !naTela || D.hidden) return; rodando = true; tique = 0; t0 = performance.now() - guardado; if (celLigou) vid.play().catch(() => {}); raf = requestAnimationFrame(laco); };
+  const dorme = () => { if (!rodando) return; rodando = false; guardado = performance.now() - t0; cancelAnimationFrame(raf); vid.pause(); };
+  D.addEventListener("visibilitychange", () => (D.hidden ? dorme() : acorda()));
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { naTela = e.isIntersecting; naTela ? acorda() : dorme(); }, { threshold: 0.05 }).observe(gancho);
+
+  // a entrada só começa com a fonte e as poses carregadas; se demorar, a tela aparece assentada (nunca trava)
+  vid.pause();
+  const espera = (im) => (im.complete ? Promise.resolve() : new Promise((ok) => { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }));
+  const tudoPronto = Promise.all([D.fonts ? D.fonts.ready : 0, espera(poses[1]), espera(poses[2]), espera(poses[3]), espera(teclado)]);
+  const comeca = (pula) => { if (comecou) return; comecou = true; guardado = pula ? (T.fim * 1000) / 30 : 0; desenha(pula ? T.fim : 0); acorda(); };
+  desenha(0);
+  tudoPronto.then(() => comeca(false));
+  setTimeout(() => comeca(true), 2500);
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  // telas 2 a 9: entradas ao rolar, folha rasgada, vídeos que só tocam à vista e a barra de compra
+  const D = document, R = D.documentElement;
+  const todos = (s, raiz = D) => [...raiz.querySelectorAll(s)];
+  const CAPT = new URLSearchParams(location.search).has("f");
+  const PARADO = !CAPT && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const acaso = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  if (CAPT) R.classList.add("capt");
+
+  // folha clara: borda rasgada em cima e embaixo; o filete branco sobra 9 px além do papel
+  todos(".clara").forEach((sec, s) => {
+    const borda = (dentro) => {
+      const N = 46, cima = [], baixo = [];
+      for (let i = 0; i <= N; i++) {
+        const x = ((i / N) * 100).toFixed(2);
+        cima.push(`${x}% ${(dentro + acaso(s * 200 + i) * 24).toFixed(1)}px`);
+        baixo.unshift(`${x}% calc(100% - ${(dentro + acaso(s * 200 + 100 + i) * 24).toFixed(1)}px)`);
+      }
+      return `polygon(${cima.concat(baixo).join(",")})`;
+    };
+    sec.querySelector(".filete").style.clipPath = borda(0);
+    sec.querySelector(".folha").style.clipPath = borda(9);
+  });
+
+  // papel picado da chamada final: cada pedaço com o seu rumo, sempre o mesmo
+  const papeis = D.querySelector(".papeis");
+  for (let j = 0; j < 22; j++) {
+    const i = D.createElement("i"), a = (-170 + acaso(j + 5) * 160) * (Math.PI / 180), d = 300 + acaso(j + 40) * 330;
+    i.style.cssText = `--j:${j};--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;--v:${((acaso(j + 80) - 0.5) * 900).toFixed(0)}deg`;
+    papeis.appendChild(i);
+  }
+
+  const blocos = todos("[data-viu]"), secs = todos(".sec");
+  const videos = todos("video[data-auto]");
+  if (!("IntersectionObserver" in window) || CAPT) {
+    blocos.forEach((b) => b.classList.add("viu"));
+    return;
+  }
+
+  // cada bloco entra uma vez, quando chega na tela
+  const entra = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("viu"); entra.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+  blocos.forEach((b) => entra.observe(b));
+  // o que ferve só ferve à vista
+  const vive = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("vivo", e.isIntersecting)), { rootMargin: "10% 0px" });
+  secs.forEach((s) => vive.observe(s));
+
+  // vídeos: tocam só à vista; sem movimento, ficam na capa e tocam no toque
+  if (PARADO) videos.forEach((v) => v.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause())));
+  else {
+    const toca = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.45 });
+    videos.forEach((v) => toca.observe(v));
+  }
+
+  // toque num recorte: ele dá um pulo
+  todos("[data-toca]").forEach((el) => el.addEventListener("pointerdown", () => {
+    const r = el.closest(".r"); if (!r || PARADO) return;
+    r.classList.remove("pula"); void r.offsetWidth; r.classList.add("pula");
+  }));
+  todos(".r").forEach((r) => r.addEventListener("animationend", (e) => { if (e.animationName === "pula") r.classList.remove("pula"); }));
+
+  // barra de compra: aparece quando nenhum botão de compra do Studio Master está na tela
+  const barra = D.getElementById("barra");
+  const naTela = new Set();
+  const acerta = () => { const m = naTela.size === 0 && scrollY > 200; barra.classList.toggle("mostra", m); barra.inert = !m; };
+  const olha = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target))); acerta(); }, { threshold: 0.15 });
+  [D.getElementById("botao"), D.getElementById("compra-1"), D.getElementById("compra-fim")].forEach((b) => olha.observe(b));
+  barra.inert = true;
+})();
+</script>
+</body>
+</html>
