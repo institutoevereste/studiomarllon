@@ -18,15 +18,15 @@
 <style>
 /* Estilo oficial do Marllon (recorte 3D em papel): papel texturizado, letra gigante minúscula, um acento azul,
    tudo em camadas soltas. O palco é desenhado em unidades do quadro 1080 e encolhido por --u até a largura da tela. */
-:root { --papel: #F4F1EA; --tinta: #161617; --azul: #2E6FE6; --fundo: #1B1B1D; --u: .361; --H: 1900; --k: .9; --folga: 0; }
+:root { --q: 1px; --rasgo-a: polygon(0.0% 1.80%,6.2% 1.17%,12.5% 0.50%,18.8% 2.00%,25.0% 0.29%,31.2% 1.63%,37.5% 0.19%,43.8% 1.33%,50.0% 0.88%,56.2% 0.73%,62.5% 0.70%,68.8% 1.66%,75.0% 1.22%,81.2% 0.64%,87.5% 0.19%,93.8% 0.23%,100.0% 1.93%,99.90% 20%,99.99% 40%,99.72% 60%,99.61% 80%,100.0% 98.28%,93.8% 98.73%,87.5% 98.68%,81.2% 98.86%,75.0% 98.02%,68.8% 99.29%,62.5% 99.12%,56.2% 98.95%,50.0% 98.29%,43.8% 99.25%,37.5% 98.45%,31.2% 99.99%,25.0% 99.89%,18.8% 98.92%,12.5% 98.11%,6.2% 99.25%,0.0% 97.99%,0.44% 80%,0.40% 60%,0.13% 40%,0.28% 20%); --rasgo-b: polygon(0.0% 2.98%,6.2% 2.85%,12.5% 1.75%,18.8% 1.25%,25.0% 0.58%,31.2% 2.36%,37.5% 1.67%,43.8% 1.93%,50.0% 2.32%,56.2% 0.71%,62.5% 2.99%,68.8% 1.05%,75.0% 1.68%,81.2% 2.29%,87.5% 3.03%,93.8% 2.57%,100.0% 2.59%,99.99% 20%,99.83% 40%,99.87% 60%,99.75% 80%,100.0% 97.93%,93.8% 97.56%,87.5% 99.29%,81.2% 98.44%,75.0% 97.62%,68.8% 98.88%,62.5% 99.68%,56.2% 96.82%,50.0% 99.72%,43.8% 99.74%,37.5% 97.74%,31.2% 97.07%,25.0% 98.93%,18.8% 97.03%,12.5% 98.16%,6.2% 96.82%,0.0% 99.90%,0.38% 80%,0.37% 60%,0.31% 40%,0.06% 20%); --rasgo-c: polygon(0.0% 0.29%,6.2% 0.41%,12.5% 0.12%,18.8% 0.09%,25.0% 0.36%,31.2% 0.24%,37.5% 0.07%,43.8% 0.48%,50.0% 0.18%,56.2% 0.39%,62.5% 0.48%,68.8% 0.31%,75.0% 0.13%,81.2% 0.13%,87.5% 0.21%,93.8% 0.08%,100.0% 0.28%,99.56% 20%,99.90% 40%,99.85% 60%,99.64% 80%,100.0% 99.84%,93.8% 99.65%,87.5% 99.97%,81.2% 99.93%,75.0% 99.68%,68.8% 99.72%,62.5% 99.81%,56.2% 99.63%,50.0% 99.66%,43.8% 99.82%,37.5% 99.67%,31.2% 99.84%,25.0% 99.89%,18.8% 99.67%,12.5% 99.51%,6.2% 99.46%,0.0% 99.53%,0.10% 80%,0.06% 60%,0.11% 40%,0.06% 20%); --papel: #F4F1EA; --tinta: #161617; --azul: #2E6FE6; --fundo: #1B1B1D; --u: .361; --H: 1900; --k: .9; --folga: 0; }
 * { box-sizing: border-box; margin: 0; }
 html { background: #141415; -webkit-text-size-adjust: 100%; }
 body { font-family: "Inter Tight", "Arial Narrow", system-ui, sans-serif; color: var(--papel); overflow-x: hidden; }
 img, video { display: block; }
 
-.papel { position: fixed; inset: -5%; z-index: 0; background: var(--fundo) url(midia/papel-m.jpg) center / cover; }
+.papel { position: fixed; inset: -5%; z-index: 0; background: var(--fundo) url(midia/papel-m.webp) center / cover; }
 .papel::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.46) 100%); }
-@media (min-width: 700px) { .papel { background-image: url(midia/papel-g.jpg); } }
+@media (min-width: 700px) { .papel { background-image: url(midia/papel-g.webp); } }
 .clarao { position: fixed; inset: 0; z-index: 1; background: var(--papel); opacity: 0; pointer-events: none; }
 .grao { position: fixed; inset: -128px; z-index: 9; background: url(midia/grao.webp) 0 0 / 128px 128px; mix-blend-mode: overlay; opacity: .2; pointer-events: none; }
 .filtros { position: absolute; width: 0; height: 0; }
@@ -88,9 +88,17 @@ img, video { display: block; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) { .botao, .botao::before { transition: none; } }
+/* a borda de papel do botão vem de recorte e a sombra azul de uma segunda camada: filtro SVG em caixa quebra no iPhone */
+.botao::before, .botao:active::before, .botao:hover::before, .botao:hover:active::before { filter: none; box-shadow: none; clip-path: var(--rasgo-b); }
+.botao::after { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--azul); clip-path: var(--rasgo-b); translate: var(--sx, 11px) var(--sy, 13px); transition: translate 120ms cubic-bezier(.23,1,.32,1); }
+.botao:active { --sx: 4px; --sy: 4px; }
+@media (hover: hover) and (pointer: fine) { .botao:hover { --sx: 14px; --sy: 17px; } .botao:hover:active { --sx: 4px; --sy: 4px; } }
+@media (prefers-reduced-motion: reduce) { .botao::after { transition: none; } }
 
-/* ───────── telas 2 a 9: a folha continua em unidades do quadro 1080, encolhida por zoom ───────── */
-.rolo { position: relative; z-index: 2; width: 1080px; margin: 0 auto; zoom: var(--u); }
+/* ───────── telas 2 a 9: a folha é desenhada em unidades do quadro 1080 e encolhida por transform, igual ao palco da tela 1.
+   Não usa zoom: no iPhone o zoom encolhe as caixas e deixa o texto do tamanho cheio. A altura da caixa vem do JS. ───────── */
+.rolo-caixa { position: relative; z-index: 2; width: calc(1080px * var(--u)); margin: 0 auto; }
+.rolo { position: absolute; left: 0; top: 0; width: 1080px; transform: scale(var(--u)); transform-origin: 0 0; }
 /* nada sobra pro lado: o recorte que sangra a borda não cria rolagem horizontal (hidden é a reserva pra navegador antigo) */
 html, body { overflow-x: hidden; overflow-x: clip; }
 .sec { position: relative; padding: 170px 84px 160px; }
@@ -102,6 +110,13 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .fita { display: inline-block; background: var(--azul); color: #fff; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -.03em; padding: 15px 26px 19px; white-space: nowrap; box-shadow: 10px 12px 0 rgba(0,0,0,.38); rotate: var(--g, -3deg); }
 .ads { display: block; width: 100%; height: auto; filter: drop-shadow(14px 16px 0 rgba(0,0,0,.42)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .solto { position: absolute; }
+/* botão, aviso e tela do celular nasceram na tela 1 em px do palco: aqui ganham as mesmas medidas em unidades */
+.rolo .botao, .barra .botao { height: 150px; font-size: 54px; --sx: 11px; --sy: 13px; }
+.rolo .botao:active, .barra .botao:active { --sx: 4px; --sy: 4px; transform: rotate(-1.2deg) translate(7px, 9px); }
+@media (hover: hover) and (pointer: fine) { .rolo .botao:hover, .barra .botao:hover { --sx: 14px; --sy: 17px; transform: rotate(-1.2deg) translate(-3px, -4px); } .rolo .botao:hover:active, .barra .botao:hover:active { --sx: 4px; --sy: 4px; transform: rotate(-1.2deg) translate(7px, 9px); } }
+.rolo .aviso { font-size: 40px; margin-bottom: 24px; }
+/* papel cortado: borda irregular por recorte e sombra dura numa segunda camada (filtro SVG em caixa quebra no iPhone) */
+.fato::after, .prod::after, .faq details::after { content: ""; position: absolute; inset: 0; z-index: -2; }
 
 /* folha clara: a mesma fibra invertida, com a borda rasgada e um filete de papel */
 .clara { color: var(--tinta); }
@@ -110,7 +125,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 /* a folha clara vai de ponta a ponta da janela, também no computador */
 .folha, .filete { position: absolute; inset: 0 -3000px; z-index: -1; }
 .filete { background: #fff; }
-.folha { background: var(--papel) url(midia/papel-claro.jpg) center top / 2160px auto; }
+.folha { background: var(--papel) url(midia/papel-claro.webp) center top / 1080px auto; }
 .clara { z-index: 1; isolation: isolate; }
 
 /* entradas aos trancos: carimbo em 3 quadros, recorte que entra de lado e quica */
@@ -159,7 +174,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .carta .nome { position: absolute; left: -16px; bottom: -34px; rotate: -3deg; background: var(--papel); color: var(--tinta); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.03em; padding: 12px 20px 15px; white-space: nowrap; box-shadow: 6px 7px 0 rgba(0,0,0,.42); }
 .carta .nome span { opacity: .5; margin-right: 10px; }
 .carta:nth-child(even) .nome { rotate: 2.4deg; }
-.ficha { display: flex; flex-direction: column; justify-content: space-between; padding: 54px 46px 96px !important; background: var(--papel) url(midia/papel-claro.jpg) center / cover !important; color: var(--tinta); }
+.ficha { display: flex; flex-direction: column; justify-content: space-between; padding: 54px 46px 96px !important; background: var(--papel) url(midia/papel-claro.webp) center / cover !important; color: var(--tinta); }
 .ficha .num { font-weight: 800; font-size: 300px; line-height: .8; letter-spacing: -.07em; opacity: .1; }
 .ficha h3 { font-weight: 800; font-size: 96px; line-height: .92; letter-spacing: -.055em; }
 .ficha p { margin-top: 26px; font-weight: 500; font-size: 40px; line-height: 1.2; letter-spacing: -.015em; color: rgba(22,22,23,.84); }
@@ -172,7 +187,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .dupla .apresenta { width: 500px; margin-left: -44px; }
 .fatos { display: grid; gap: 30px; }
 .fato { position: relative; isolation: isolate; padding: 30px 34px 36px; color: var(--papel); rotate: var(--g, -1deg); }
-.fato::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fundo) url(midia/papel-m.jpg) center / cover; box-shadow: 10px 12px 0 rgba(0,0,0,.28); filter: url(#borda-2); }
+.fato::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fundo) url(midia/papel-m.webp) center / cover; clip-path: var(--rasgo-a); }
+.fato::after { background: rgba(0,0,0,.28); clip-path: var(--rasgo-a); translate: 10px 12px; }
 .fato b { display: block; font-weight: 800; font-size: 98px; line-height: .95; letter-spacing: -.055em; white-space: nowrap; }
 .fato span { display: block; margin-top: 10px; font-weight: 500; font-size: 36px; line-height: 1.18; letter-spacing: -.012em; color: rgba(244,241,234,.9); }
 .fatos.largos { margin-top: 34px; }
@@ -185,7 +201,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .passos .fone { left: 76px; top: 900px; width: 346px; height: 647px; }
 .fone .corpo { position: relative; width: 346px; height: 647px; rotate: -5deg; }
 .fone .corpo > img { position: absolute; inset: 0; width: 346px; height: 647px; filter: drop-shadow(14px 16px 0 rgba(0,0,0,.45)); }
-.fone .tela { left: 37px; top: 35px; }
+.fone .tela { left: 37px; top: 35px; width: 271px; height: 577px; border-radius: 24px; }
 .note .corpo { position: relative; rotate: 2.5deg; }
 .visor { position: absolute; left: 14.07%; top: 7.66%; width: 71.86%; height: 62.9%; border-radius: 8px; background: #101012; color: var(--papel); font: 700 32px/1.36 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: -.02em; padding: 26px 30px; overflow: hidden; }
 .visor span { display: block; white-space: nowrap; }
@@ -200,7 +216,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 
 /* tela 5 · produtos */
 .prod { position: relative; isolation: isolate; margin-top: 96px; padding: 64px 54px 62px; color: var(--tinta); rotate: var(--g, -1.2deg); }
-.prod::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel) url(midia/papel-claro.jpg) center / cover; box-shadow: 16px 18px 0 rgba(0,0,0,.45); filter: url(#borda-0); }
+.prod::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel) url(midia/papel-claro.webp) center / cover; clip-path: var(--rasgo-c); }
+.prod::after { background: rgba(0,0,0,.45); clip-path: var(--rasgo-c); translate: 16px 18px; }
 .prod h3 { font-weight: 800; font-size: 104px; line-height: .92; letter-spacing: -.055em; max-width: 620px; }
 .prod ul { list-style: none; padding: 0; margin: 40px 0 0; }
 .prod li { position: relative; padding-left: 38px; font-weight: 700; font-size: 46px; line-height: 1.28; letter-spacing: -.025em; }
@@ -209,7 +226,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .prod .botao { color: var(--papel); font-size: 52px; height: 144px; }
 .prod .botao::before { background: var(--tinta); }
 .prod .botao.leve { color: var(--tinta); }
-.prod .botao.leve::before { background: none; border: 6px solid var(--tinta); box-shadow: none; }
+.prod .botao.leve::before { background: none; border: 6px solid var(--tinta); clip-path: none; }
+.prod .botao.leve::after { display: none; }
 .preco { position: absolute; right: -6px; top: -118px; width: 320px; transform-origin: 78% 6%; --g: -21deg; rotate: var(--g); }
 .preco img { display: block; width: 100%; height: auto; filter: drop-shadow(10px 12px 0 rgba(0,0,0,.34)); }
 .preco b { position: absolute; left: 6%; top: 47%; width: 74%; text-align: center; rotate: 25deg; font-weight: 800; font-size: 58px; line-height: 1; letter-spacing: -.05em; color: var(--tinta); white-space: nowrap; }
@@ -234,7 +252,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .s-gar .txt { margin-top: 36px; max-width: 520px; }
 .faq { margin-top: 110px; display: grid; gap: 26px; }
 .faq details { position: relative; isolation: isolate; color: var(--tinta); rotate: var(--g, -.5deg); }
-.faq details::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel); box-shadow: 9px 10px 0 rgba(0,0,0,.42); filter: url(#borda-2); }
+.faq details::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--papel); clip-path: var(--rasgo-b); }
+.faq details::after { background: rgba(0,0,0,.42); clip-path: var(--rasgo-b); translate: 9px 10px; }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 132px; padding: 30px 34px 34px; font-weight: 700; font-size: 50px; line-height: 1.04; letter-spacing: -.04em; cursor: pointer; list-style: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; font-weight: 500; font-size: 84px; line-height: .6; transition: rotate 120ms steps(3, end); }
@@ -261,13 +280,13 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .pe i { width: 16px; height: 16px; background: var(--azul); }
 
 /* tela 9 · barra de compra presa no pé do celular */
-.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--papel); transform: translateY(112%); visibility: hidden; transition: transform 200ms steps(5, end), visibility 0s linear 200ms; box-shadow: 0 -8px 0 rgba(0,0,0,.34); }
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; height: calc(160px * var(--u) + env(safe-area-inset-bottom, 0px)); background: var(--papel); transform: translateY(112%); visibility: hidden; transition: transform 200ms steps(5, end), visibility 0s linear 200ms; box-shadow: 0 -8px 0 rgba(0,0,0,.34); }
 .barra.mostra { transform: none; visibility: visible; transition: transform 200ms steps(5, end), visibility 0s; }
-.barra-d { display: flex; align-items: center; justify-content: space-between; gap: 30px; width: 1080px; margin: 0 auto; zoom: var(--u); padding: 22px 60px 26px 84px; color: var(--tinta); }
+.barra-d { display: flex; align-items: center; justify-content: space-between; gap: 30px; position: absolute; left: 50%; top: 0; margin-left: calc(-540px * var(--u)); width: 1080px; height: 160px; transform: scale(var(--u)); transform-origin: 0 0; padding: 22px 60px 26px 84px; color: var(--tinta); }
 .barra-d b { display: block; font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
 .barra-d span { display: block; margin-top: 8px; font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; color: rgba(22,22,23,.84); }
-.barra .botao { flex: none; width: 330px; height: 112px; font-size: 50px; color: var(--papel); }
-.barra .botao::before { background: var(--tinta); box-shadow: 8px 9px 0 var(--azul); }
+.barra .botao { flex: none; width: 330px; height: 112px; font-size: 50px; color: var(--papel); --sx: 8px; --sy: 9px; }
+.barra .botao::before { background: var(--tinta); }
 
 .capt [data-viu] .r, .capt .papeis i { opacity: 1 !important; animation: none !important; }
 .capt .papeis i { opacity: 0 !important; }
@@ -324,7 +343,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
           <div class="cel" id="cel">
             <img src="midia/celular.webp" width="346" height="647" alt="" decoding="async">
             <div class="tela">
-              <video id="vid" src="midia/estilos.mp4" poster="midia/estilos-capa.jpg" muted playsinline loop autoplay preload="auto" width="272" height="580" aria-label="Trechos de seis dos doze estilos, um depois do outro"></video>
+              <video id="vid" src="midia/estilos.mp4" poster="midia/estilos-capa.jpg" muted playsinline loop preload="none" width="272" height="580" aria-label="Trechos de seis dos doze estilos, um depois do outro"></video>
             </div>
             <span class="rotulo" id="rotulo" aria-hidden="true">reels viral</span>
             <button class="cel-toque" id="cel-toque" type="button" aria-label="ver o próximo estilo"></button>
@@ -342,6 +361,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   </div>
 </section>
 
+<div class="rolo-caixa">
 <div class="rolo">
 
 <!-- tela 2 · prova: os 12 estilos -->
@@ -354,20 +374,20 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   </h2>
   <div class="solto aponta r r-dir" style="--i:6"><img class="ads ferve" data-toca src="midia/pose-aponta.webp" width="660" height="642" alt="Marllon em 3D apontando pro número 12" loading="lazy" decoding="async"></div>
   <div class="dica"><p class="fita r" style="--i:8">arrasta pro lado</p>
-  <svg class="traco seta-dica" width="170" height="80" aria-hidden="true"><path pathLength="1" style="--i:10" d="M6 30C50 6 104 8 150 40" stroke="#F4F1EA" stroke-width="12"/><path pathLength="1" style="--i:12" d="M150 40L104 44M150 40L128 2" stroke="#F4F1EA" stroke-width="12"/></svg></div>
+  <svg class="traco seta-dica" viewBox="0 0 170 80" style="width:170px;height:80px" aria-hidden="true"><path pathLength="1" style="--i:10" d="M6 30C50 6 104 8 150 40" stroke="#F4F1EA" stroke-width="12"/><path pathLength="1" style="--i:12" d="M150 40L104 44M150 40L128 2" stroke="#F4F1EA" stroke-width="12"/></svg></div>
 
   <div class="deck" id="deck" tabindex="0" role="region" aria-label="Os 12 estilos. Arrasta pro lado pra ver todos.">
-    <article class="carta r r-dir" style="--i:9;--g:-1.4deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-reels-dinamico.jpg" src="midia/e-reels-dinamico.mp4" width="360" height="640" aria-label="Trecho do estilo reels dinâmico"></video></div><p class="nome"><span>01</span>reels dinâmico</p></article>
+    <article class="carta r r-dir" style="--i:9;--g:-1.4deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" data-poster="midia/e-reels-dinamico.jpg" src="midia/e-reels-dinamico.mp4" width="360" height="640" aria-label="Trecho do estilo reels dinâmico"></video></div><p class="nome"><span>01</span>reels dinâmico</p></article>
     <article class="carta r r-dir" style="--i:11;--g:1.2deg"><div class="quadro ficha"><span class="num" aria-hidden="true">02</span><div><h3>colagem editorial</h3><p>recorte de papel, contorno grosso e grifo. o explicador.</p></div></div><p class="nome"><span>02</span>colagem editorial</p></article>
-    <article class="carta" style="--g:-1deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-lettering-comercial.jpg" src="midia/e-lettering-comercial.mp4" width="360" height="640" aria-label="Trecho do estilo lettering comercial"></video></div><p class="nome"><span>03</span>lettering comercial</p></article>
+    <article class="carta" style="--g:-1deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" data-poster="midia/e-lettering-comercial.jpg" src="midia/e-lettering-comercial.mp4" width="360" height="640" aria-label="Trecho do estilo lettering comercial"></video></div><p class="nome"><span>03</span>lettering comercial</p></article>
     <article class="carta" style="--g:1.5deg"><div class="quadro ficha"><span class="num" aria-hidden="true">04</span><div><h3>comercial de app</h3><p>o celular na tela, com o teu app dentro.</p></div></div><p class="nome"><span>04</span>comercial de app</p></article>
-    <article class="carta" style="--g:-1.3deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-vidro-liquido.jpg" src="midia/e-vidro-liquido.mp4" width="360" height="640" aria-label="Trecho do estilo vidro líquido"></video></div><p class="nome"><span>05</span>vidro líquido</p></article>
+    <article class="carta" style="--g:-1.3deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" data-poster="midia/e-vidro-liquido.jpg" src="midia/e-vidro-liquido.mp4" width="360" height="640" aria-label="Trecho do estilo vidro líquido"></video></div><p class="nome"><span>05</span>vidro líquido</p></article>
     <article class="carta" style="--g:1deg"><div class="quadro ficha"><span class="num" aria-hidden="true">06</span><div><h3>tipografia cinética</h3><p>o texto se move no ritmo da fala.</p></div></div><p class="nome"><span>06</span>tipografia cinética</p></article>
-    <article class="carta" style="--g:-1.2deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-reels-viral.jpg" src="midia/e-reels-viral.mp4" width="360" height="640" aria-label="Trecho do estilo reels viral"></video></div><p class="nome"><span>07</span>reels viral</p></article>
+    <article class="carta" style="--g:-1.2deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" data-poster="midia/e-reels-viral.jpg" src="midia/e-reels-viral.mp4" width="360" height="640" aria-label="Trecho do estilo reels viral"></video></div><p class="nome"><span>07</span>reels viral</p></article>
     <article class="carta" style="--g:1.4deg"><div class="quadro ficha"><span class="num" aria-hidden="true">08</span><div><h3>colagem escura</h3><p>fundo preto, colagem e lettering. clima de trailer.</p></div></div><p class="nome"><span>08</span>colagem escura</p></article>
-    <article class="carta" style="--g:-1deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-motion-minimal.jpg" src="midia/e-motion-minimal.mp4" width="360" height="640" aria-label="Trecho do estilo motion minimal"></video></div><p class="nome"><span>09</span>motion minimal</p></article>
+    <article class="carta" style="--g:-1deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" data-poster="midia/e-motion-minimal.jpg" src="midia/e-motion-minimal.mp4" width="360" height="640" aria-label="Trecho do estilo motion minimal"></video></div><p class="nome"><span>09</span>motion minimal</p></article>
     <article class="carta" style="--g:1.2deg"><div class="quadro ficha"><span class="num" aria-hidden="true">10</span><div><h3>sitcom</h3><p>anúncio em formato de episódio, com cartão de nome.</p></div></div><p class="nome"><span>10</span>sitcom</p></article>
-    <article class="carta" style="--g:-1.4deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" poster="midia/e-propaganda-minimalista.jpg" src="midia/e-propaganda-minimalista.mp4" width="360" height="640" aria-label="Trecho do estilo propaganda minimalista"></video></div><p class="nome"><span>11</span>propaganda minimalista</p></article>
+    <article class="carta" style="--g:-1.4deg"><div class="quadro"><video data-auto muted playsinline loop preload="none" data-poster="midia/e-propaganda-minimalista.jpg" src="midia/e-propaganda-minimalista.mp4" width="360" height="640" aria-label="Trecho do estilo propaganda minimalista"></video></div><p class="nome"><span>11</span>propaganda minimalista</p></article>
     <article class="carta" style="--g:1deg"><div class="quadro ficha"><span class="num" aria-hidden="true">12</span><div><h3>edição simples</h3><p>corta pausa, acha a batida e legenda o vídeo que tu já gravou.</p></div></div><p class="nome"><span>12</span>edição simples</p></article>
   </div>
   <p class="txt r" style="--i:13">todos já vêm montados. tu troca o texto, grava a voz e renderiza.</p>
@@ -406,7 +426,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   </h2>
   </div>
   <div class="passos" data-viu>
-    <svg class="traco setas" width="912" height="1580" aria-hidden="true">
+    <svg class="traco setas" viewBox="0 0 912 1580" style="width:912px;height:1580px" aria-hidden="true">
       <path pathLength="1" style="--i:5" d="M356 318C470 300 600 330 668 430" stroke="#2E6FE6" stroke-width="15"/>
       <path pathLength="1" style="--i:8" d="M668 430L590 414M668 430L674 348" stroke="#2E6FE6" stroke-width="15"/>
       <path pathLength="1" style="--i:15" d="M640 1010C640 1110 590 1170 476 1196" stroke="#2E6FE6" stroke-width="15"/>
@@ -416,7 +436,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     <p class="etq e1 r" style="--i:4"><span>1</span>tua voz</p>
     <div class="solto note r r-dir" style="--i:9"><div class="corpo"><img class="ads" src="midia/notebook.webp" width="590" height="431" alt="" loading="lazy" decoding="async"><div class="visor" aria-hidden="true"><span>&gt; monta meu vídeo</span><span>texto ok · voz ok</span><span>renderizando<i class="cursor"></i></span></div></div></div>
     <p class="etq e2 r" style="--i:13"><span>2</span>Claude Code</p>
-    <div class="solto fone r r-esq" style="--i:19"><div class="corpo"><img src="midia/celular.webp" width="346" height="647" alt="" loading="lazy" decoding="async"><div class="tela"><video data-auto muted playsinline loop preload="none" poster="midia/estilos-capa.jpg" src="midia/estilos.mp4" width="272" height="580" aria-label="Vídeo pronto passando no celular"></video></div></div></div>
+    <div class="solto fone r r-esq" style="--i:19"><div class="corpo"><img src="midia/celular.webp" width="346" height="647" alt="" loading="lazy" decoding="async"><div class="tela"><video data-auto muted playsinline loop preload="none" data-poster="midia/estilos-capa.jpg" src="midia/estilos.mp4" width="272" height="580" aria-label="Vídeo pronto passando no celular"></video></div></div></div>
     <p class="etq e3 r" style="--i:23"><span>3</span>vídeo pronto</p>
   </div>
   <div data-viu><p class="txt r">sem montar animação quadro a quadro na mão.</p></div>
@@ -464,8 +484,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     <span class="l r" style="font-size:250px;--i:3">se tu</span>
   </h2>
   <ul class="lista">
-    <li class="r" style="--i:5"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:6" d="M8 36L28 58L68 8" stroke="#2E6FE6" stroke-width="14"/></svg>posta toda semana</li>
-    <li class="r" style="--i:8"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:9" d="M8 36L28 58L68 8" stroke="#2E6FE6" stroke-width="14"/></svg>quer parar de depender de editor</li>
+    <li class="r" style="--i:5"><svg class="traco" viewBox="0 0 76 66" style="width:76px;height:66px" aria-hidden="true"><path pathLength="1" style="--i:6" d="M8 36L28 58L68 8" stroke="#2E6FE6" stroke-width="14"/></svg>posta toda semana</li>
+    <li class="r" style="--i:8"><svg class="traco" viewBox="0 0 76 66" style="width:76px;height:66px" aria-hidden="true"><path pathLength="1" style="--i:9" d="M8 36L28 58L68 8" stroke="#2E6FE6" stroke-width="14"/></svg>quer parar de depender de editor</li>
   </ul>
   <div class="solto pensa r r-dir" style="--i:10"><img class="ads ferve" data-toca src="midia/pose-pensa.webp" width="431" height="639" alt="Marllon em 3D pensando, com a mão no queixo" loading="lazy" decoding="async"></div>
 </section>
@@ -475,8 +495,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     <span class="l r" style="font-size:250px;--i:3">se tu</span>
   </h2>
   <ul class="lista">
-    <li class="r" style="--i:5"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:6" d="M10 8L62 58" stroke="#F4F1EA" stroke-width="14"/><path pathLength="1" style="--i:8" d="M62 8L10 58" stroke="#F4F1EA" stroke-width="14"/></svg>não quer assinar o Claude Code</li>
-    <li class="r" style="--i:9"><svg class="traco" width="76" height="66" aria-hidden="true"><path pathLength="1" style="--i:10" d="M10 8L62 58" stroke="#F4F1EA" stroke-width="14"/><path pathLength="1" style="--i:12" d="M62 8L10 58" stroke="#F4F1EA" stroke-width="14"/></svg>não quer gravar a própria voz</li>
+    <li class="r" style="--i:5"><svg class="traco" viewBox="0 0 76 66" style="width:76px;height:66px" aria-hidden="true"><path pathLength="1" style="--i:6" d="M10 8L62 58" stroke="#F4F1EA" stroke-width="14"/><path pathLength="1" style="--i:8" d="M62 8L10 58" stroke="#F4F1EA" stroke-width="14"/></svg>não quer assinar o Claude Code</li>
+    <li class="r" style="--i:9"><svg class="traco" viewBox="0 0 76 66" style="width:76px;height:66px" aria-hidden="true"><path pathLength="1" style="--i:10" d="M10 8L62 58" stroke="#F4F1EA" stroke-width="14"/><path pathLength="1" style="--i:12" d="M62 8L10 58" stroke="#F4F1EA" stroke-width="14"/></svg>não quer gravar a própria voz</li>
   </ul>
 </section>
 
@@ -517,6 +537,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   <p class="pe"><i aria-hidden="true"></i>@marllongabrel · studio master</p>
 </section>
 
+</div>
 </div>
 
 </main>
@@ -870,7 +891,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
     // aparelho engasgando (25 quadros com mais de 50 ms): a borda do letreiro para de trocar, que é o efeito mais caro
     if (tique && agora - tique > 50 && ++engasgos > 24) bordaFerve = false;
     tique = agora;
-    const f = Math.floor((agora - t0) / (1000 / 30));
+    const f = Math.max(0, Math.floor((agora - t0) / (1000 / 30)));
     if (f !== quadro) {
       if (!celLigou && f >= T.cel) { celLigou = true; try { vid.currentTime = 0; } catch (e) {} vid.play().catch(() => {}); }
       if (f >= proxAuto) cabecada(false);
@@ -910,8 +931,8 @@ html, body { overflow-x: hidden; overflow-x: clip; }
       const N = 46, cima = [], baixo = [];
       for (let i = 0; i <= N; i++) {
         const x = ((i / N) * 100).toFixed(2);
-        cima.push(`${x}% ${(dentro + acaso(s * 200 + i) * 24).toFixed(1)}px`);
-        baixo.unshift(`${x}% calc(100% - ${(dentro + acaso(s * 200 + 100 + i) * 24).toFixed(1)}px)`);
+        cima.push(`${x}% calc(${(dentro + acaso(s * 200 + i) * 24).toFixed(1)} * var(--q))`);
+        baixo.unshift(`${x}% calc(100% - calc(${(dentro + acaso(s * 200 + 100 + i) * 24).toFixed(1)} * var(--q)))`);
       }
       return `polygon(${cima.concat(baixo).join(",")})`;
     };
@@ -923,16 +944,32 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   const papeis = D.querySelector(".papeis");
   for (let j = 0; j < 22; j++) {
     const i = D.createElement("i"), a = (-170 + acaso(j + 5) * 160) * (Math.PI / 180), d = 300 + acaso(j + 40) * 330;
-    i.style.cssText = `--j:${j};--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;--v:${((acaso(j + 80) - 0.5) * 900).toFixed(0)}deg`;
+    i.style.cssText = `--j:${j};--x:calc(${(Math.cos(a) * d).toFixed(0)} * var(--q));--y:calc(${(Math.sin(a) * d).toFixed(0)} * var(--q));--v:${((acaso(j + 80) - 0.5) * 900).toFixed(0)}deg`;
     papeis.appendChild(i);
   }
 
+  // a folha é encolhida por transform, que não muda a altura ocupada: a caixa recebe a altura já encolhida
+  const rolo = D.querySelector(".rolo"), caixa = rolo.parentElement;
+  const alto = () => { caixa.style.height = (rolo.offsetHeight * parseFloat(getComputedStyle(D.documentElement).getPropertyValue("--u"))).toFixed(1) + "px"; };
+  alto(); addEventListener("resize", alto); addEventListener("load", alto);
+  if ("ResizeObserver" in window) new ResizeObserver(alto).observe(rolo); // abrir uma dúvida muda a altura
+
   const blocos = todos("[data-viu]"), secs = todos(".sec");
   const videos = todos("video[data-auto]");
+  // a capa de cada vídeo só é baixada quando ele está chegando: a página abre leve no 4G
+  const capa = (v) => { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); } };
   if (!("IntersectionObserver" in window) || CAPT) {
     blocos.forEach((b) => b.classList.add("viu"));
+    videos.forEach(capa);
     return;
   }
+  const grupos = new Map(); // o baralho inteiro recebe as capas de uma vez, pra não piscar no arrasto
+  videos.forEach((v) => { const g = v.closest(".deck") || v; grupos.set(g, (grupos.get(g) || []).concat(v)); });
+  const perto = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { grupos.get(e.target).forEach(capa); perto.unobserve(e.target); } }), { rootMargin: "100% 0px" });
+  grupos.forEach((_, g) => perto.observe(g));
+  // o grão por cima da tela custa caro na rolagem: só existe enquanto a tela 1 está à vista
+  const grao = D.querySelector(".grao");
+  new IntersectionObserver(([e]) => { grao.style.display = e.isIntersecting ? "" : "none"; }).observe(D.querySelector(".gancho"));
 
   // cada bloco entra uma vez, quando chega na tela
   const entra = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("viu"); entra.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
